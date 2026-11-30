@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أدوات مجانية — Free Tools | Amr Mahdey</title>
+<meta name="description" content="أدوات مجانية بالعربي: حاسبة Subnetting، سلّم المرتبات، حاسبة مكافأة نهاية الخدمة، محوّلات وحدات، مولّد كلمات مرور، وجدول IP / CIDR. تعمل من المتصفح، من غير تسجيل.">
+<style>
+:root{
+  --navy-950:#0A1B33; --navy-900:#10233F; --navy-800:#16365C; --brand:#1F4E8C; --brand-2:#2E6DB4;
+  --gold:#FFD666; --gold-500:#E9B949; --gold-text:#92600A; --gold-soft:#FEF3C7;
+  --bg:#EEF2F7; --surface:#FFFFFF; --surface-2:#F5F8FB; --ink:#17222E; --muted:#5B6B7C;
+  --line:#DBE2EA; --line-strong:#C3CEDB; --good:#067647; --good-bg:#DCFAE6;
+  --bad:#B42318; --bad-bg:#FEF3F2; --accent:#0EA5E9; --radius:14px;
+}
+html[data-theme="dark"]{
+  --bg:#0B1424; --surface:#152238; --surface-2:#1B2C47; --ink:#E6EDF5; --muted:#93A3B8;
+  --line:#27394F; --line-strong:#3A4F6A; --brand:#3B82F6; --brand-2:#60A5FA;
+  --gold-text:#FFD666; --gold-soft:#2A2410; --good-bg:#0E3B2C; --bad-bg:#3B1414;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,var(--navy-900),var(--navy-950));color:#fff;position:sticky;top:0;z-index:10}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.25rem;color:#fff}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{color:#CFE0F2;padding:6px 10px;border-radius:8px;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.95rem;font-family:inherit;min-height:44px}
+.btn.primary{background:var(--gold-500);border-color:var(--gold-500);color:#1A1405;font-weight:700}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1405;font-weight:700}
+.btn.navy{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-800));color:#fff;padding:48px 0 56px;text-align:center}
+.hero h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.4}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#CFE0F2;max-width:720px;margin:14px auto 0}
+.hero .cta{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:14px}
+.stat b{display:block;font-size:1.5rem;color:var(--gold)}
+.stat span{font-size:.9rem;color:#CFE0F2}
+section{padding:36px 0}
+h2{font-size:1.5rem;margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{margin-bottom:4px;font-size:1.2rem}
+.card .desc{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.grid{display:grid;gap:14px}
+.grid.tools{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+label{font-weight:700;display:block;margin-bottom:4px}
+input,select{width:100%;padding:10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:1rem}
+input[type="checkbox"],input[type="range"]{width:auto}
+input[type="range"]{width:100%;padding:0}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.result{margin-top:14px}
+.result .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.result .row b{font-family:monospace;direction:ltr}
+.result .row.big b{font-size:1.15rem;color:var(--brand)}
+.error{color:var(--bad);background:var(--bad-bg);border-radius:8px;padding:8px 12px;margin-top:10px}
+.note{background:var(--gold-soft);border:1px solid var(--gold-500);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.95rem}
+.formula{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:.95rem;direction:ltr;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+th{background:var(--surface-2)}
+td.num,th.num{font-family:monospace;direction:ltr;text-align:center}
+.check{display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:400}
+.check input{width:18px;height:18px}
+.pw-out{font-family:monospace;direction:ltr;word-break:break-all;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:1.05rem;min-height:52px;margin-top:12px}
+.slider-val{font-weight:800;color:var(--brand)}
+footer{background:var(--navy-950);color:#CFE0F2;padding:28px 0;text-align:center}
+footer a{color:var(--gold)}
+@media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}.grid.tools{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="#top">أدوات مجانية <span>Free Tools</span></a>
+    <nav>
+      <a href="#subnet">Subnetting</a>
+      <a href="#salary">المرتبات</a>
+      <a href="#eos">نهاية الخدمة</a>
+      <a href="#convert">المحوّلات</a>
+      <a href="#password">كلمة المرور</a>
+      <a href="#cidr">جدول CIDR</a>
+    </nav>
+    <button class="btn" id="themeBtn" type="button">🌙 ليلي</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>أدوات مجانية <span>بالعربي</span> — من غير تسجيل</h1>
+    <p>حاسبة Subnetting، سلّم المرتبات، حاسبة مكافأة نهاية الخدمة، محوّلات وحدات، مولّد كلمات مرور، وجدول CIDR — كل الحسابات تتم على جهازك، من غير سيرفر ومن غير فلوس.</p>
+    <div class="cta">
+      <a class="btn gold" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">الأدوات الكاملة في NetTools ←</a>
+      <a class="btn" href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#fff;background:transparent;border-color:#fff">كل التطبيقات</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>أدوات تعمل مباشرة في المتصفح</span></div>
+      <div class="stat"><b>0</b><span>جنيه — مجاني بالكامل</span></div>
+      <div class="stat"><b>0</b><span>حساب أو تسجيل مطلوب</span></div>
+      <div class="stat"><b>100%</b><span>يعمل على الموبايل والكمبيوتر</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid tools">
+
+      <!-- 1. Subnetting -->
+      <div class="card" id="subnet">
+        <h3>🧮 حاسبة Subnetting</h3>
+        <p class="desc">اكتب عنوان IP والـ CIDR، واحصل على الشبكة والبث وعدد الأجهزة.</p>
+        <div class="calc-grid">
+          <div><label for="ipIn">عنوان IP</label><input id="ipIn" type="text" value="192.168.1.10" dir="ltr" placeholder="192.168.1.10"></div>
+          <div><label for="cidrIn">الـ CIDR (‎/mask)</label><input id="cidrIn" type="number" min="0" max="32" value="26" dir="ltr"></div>
+        </div>
+        <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcSubnet()">احسب</button></div>
+        <div id="calcErr"></div>
+        <div class="result" id="calcOut"></div>
+        <div class="note">القاعدة: عدد الأجهزة = 2^(32 − mask) − 2. مثال: ‎/26‎ = 64 عنواناً ناقص 2 = <b>62 جهازاً</b>.</div>
+      </div>
+
+      <!-- 2. Salary ladder -->
+      <div class="card" id="salary">
+        <h3>💼 سلّم المرتبات — دعم فني</h3>
+        <p class="desc">اختر الدولة وسنوات الخبرة، وشوف النطاق المتوقع. أرقام موثقة، الحد الأدنى أولاً.</p>
+        <div class="calc-grid">
+          <div><label for="salCountry">الدولة</label>
+            <select id="salCountry">
+              <option value="EG">مصر (Egypt)</option>
+              <option value="SA">السعودية (Saudi Arabia)</option>
+              <option value="KW">الكويت (Kuwait)</option>
+              <option value="BH">البحرين (Bahrain)</option>
+              <option value="QA">قطر (Qatar)</option>
+            </select></div>
+          <div><label for="salExp">سنوات الخبرة</label>
+            <select id="salExp">
+              <option value="0">0 — بداية</option>
+              <option value="1">1 سنة</option>
+              <option value="2">سنتان أو أكثر</option>
+            </select></div>
+        </div>
+        <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcSalary()">اعرض النطاق</button></div>
+        <div class="result" id="salOut"></div>
+        <div class="note">مصر: يبدأ من <b>5,000 أو 7,000 أو 8,500 جنيه</b> حسب الشركة، و<b>8,500 جنيه</b> هو الحد الأدنى القانوني للقطاع الخاص من <b>1 يناير 2027</b>، ويصعد إلى <b>15,000</b> وأحياناً <b>20,000</b> بعد سنة أو سنتين خبرة. أرقام الخليج استرشادية وليست نطاقات مسحية — راجع الإعلان وتكلفة المعيشة قبل القبول.</div>
+      </div>
+
+      <!-- 3. EOS -->
+      <div class="card" id="eos">
+        <h3>🏁 حاسبة مكافأة نهاية الخدمة (EOS)</h3>
+        <p class="desc">تقدير استرشادي لمكافأة نهاية الخدمة حسب الأجر الشهري وسنوات الخدمة.</p>
+        <div class="calc-grid">
+          <div><label for="eosWage">الأجر الشهري</label><input id="eosWage" type="number" min="0" value="5000" dir="ltr" placeholder="5000"></div>
+          <div><label for="eosYears">سنوات الخدمة</label><input id="eosYears" type="number" min="0" step="0.5" value="6" dir="ltr" placeholder="6"></div>
+        </div>
+        <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcEos()">احسب التقدير</button></div>
+        <div id="eosErr"></div>
+        <div class="result" id="eosOut"></div>
+        <div class="formula">EOS = wage × (0.5 × first 5 years + 1 × years after 5)</div>
+        <div class="note">⚠️ <b>تقدير استرشادي فقط</b> — نصف شهر عن كل سنة من أول 5 سنوات، وشهر كامل عن كل سنة بعدها. النتيجة النهائية تعتمد على عقدك ونظام جهة العمل وقانون العمل المطبق — راجع إدارة الموارد البشرية قبل اتخاذ أي قرار.</div>
+      </div>
+
+      <!-- 4. Converters -->
+      <div class="card" id="convert">
+        <h3>🔄 المحوّلات</h3>
+        <p class="desc">وحدات التخزين، وسرعة الشبكة، ودرجة الحرارة — كلها في مكان واحد.</p>
+        <h4 style="margin-top:6px">وحدات التخزين (أساس 1024)</h4>
+        <div class="calc-grid">
+          <div><label for="bytesVal">القيمة</label><input id="bytesVal" type="number" min="0" value="1024" dir="ltr"></div>
+          <div><label for="bytesUnit">الوحدة</label>
+            <select id="bytesUnit"><option value="B">Bytes</option><option value="KB">KB</option><option value="MB" selected>MB</option><option value="GB">GB</option><option value="TB">TB</option></select></div>
+        </div>
+        <div style="margin-top:10px"><button class="btn primary" type="button" onclick="convertBytes()">حوّل</button></div>
+        <div class="result" id="bytesOut"></div>
+        <h4 style="margin-top:18px">سرعة الشبكة: Mbps ↔ MB/s</h4>
+        <div class="calc-grid">
+          <div><label for="speedVal">القيمة</label><input id="speedVal" type="number" min="0" value="100" dir="ltr"></div>
+          <div><label for="speedUnit">الوحدة</label>
+            <select id="speedUnit"><option value="Mbps" selected>Mbps</option><option value="MBps">MB/s</option></select></div>
+        </div>
+        <div style="margin-top:10px"><button class="btn primary" type="button" onclick="convertSpeed()">حوّل</button></div>
+        <div class="result" id="speedOut"></div>
+        <p style="font-size:.92rem;color:var(--muted);margin-top:6px">القاعدة: 1 بايت = 8 بت، فـ MB/s = Mbps ÷ 8.</p>
+        <h4 style="margin-top:18px">درجة الحرارة: Celsius ↔ Fahrenheit</h4>
+        <div class="calc-grid">
+          <div><label for="tempVal">القيمة</label><input id="tempVal" type="number" value="0" dir="ltr"></div>
+          <div><label for="tempUnit">الوحدة</label>
+            <select id="tempUnit"><option value="C" selected>°C (Celsius)</option><option value="F">°F (Fahrenheit)</option></select></div>
+        </div>
+        <div style="margin-top:10px"><button class="btn primary" type="button" onclick="convertTemp()">حوّل</button></div>
+        <div class="result" id="tempOut"></div>
+      </div>
+
+      <!-- 5. Password generator -->
+      <div class="card" id="password">
+        <h3>🔑 مولّد كلمات المرور</h3>
+        <p class="desc">كلمة مرور عشوائية قوية — تُولَّد على جهازك فقط، ولا تُرسل لأي مكان.</p>
+        <label for="pwLen">الطول: <span class="slider-val" id="pwLenVal">16</span> حرفاً</label>
+        <input id="pwLen" type="range" min="8" max="32" value="16" oninput="document.getElementById('pwLenVal').textContent=this.value">
+        <label class="check"><input type="checkbox" id="pwLetters" checked> حروف (A–Z ، a–z)</label>
+        <label class="check"><input type="checkbox" id="pwNumbers" checked> أرقام (0–9)</label>
+        <label class="check"><input type="checkbox" id="pwSymbols" checked> رموز (!@#$%…)</label>
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn primary" type="button" onclick="genPassword()">ولّد كلمة مرور</button>
+          <button class="btn" type="button" onclick="copyPassword()">📋 نسخ</button>
+        </div>
+        <div class="pw-out" id="pwOut">اضغط «ولّد كلمة مرور»</div>
+        <div id="pwMsg" style="margin-top:8px;font-size:.92rem"></div>
+        <div class="note">نصيحة: استخدم كلمة مرور مختلفة لكل حساب، واحفظها في مدير كلمات مرور، ولا تشاركها مع أحد.</div>
+      </div>
+
+      <!-- 6. CIDR table -->
+      <div class="card" id="cidr">
+        <h3>📋 جدول IP / CIDR السريع</h3>
+        <p class="desc">أشهر البادئات من ‎/24‎ إلى ‎/30‎ — القناع وعدد الأجهزة القابلة للاستخدام.</p>
+        <table>
+          <tr><th>البادئة</th><th class="num">القناع</th><th class="num">إجمالي العناوين</th><th class="num">أجهزة قابلة للاستخدام</th></tr>
+          <tr><td class="num">/24</td><td class="num">255.255.255.0</td><td class="num">256</td><td class="num">254</td></tr>
+          <tr><td class="num">/25</td><td class="num">255.255.255.128</td><td class="num">128</td><td class="num">126</td></tr>
+          <tr><td class="num">/26</td><td class="num">255.255.255.192</td><td class="num">64</td><td class="num">62</td></tr>
+          <tr><td class="num">/27</td><td class="num">255.255.255.224</td><td class="num">32</td><td class="num">30</td></tr>
+          <tr><td class="num">/28</td><td class="num">255.255.255.240</td><td class="num">16</td><td class="num">14</td></tr>
+          <tr><td class="num">/29</td><td class="num">255.255.255.248</td><td class="num">8</td><td class="num">6</td></tr>
+          <tr><td class="num">/30</td><td class="num">255.255.255.252</td><td class="num">4</td><td class="num">2</td></tr>
+        </table>
+        <div class="note">القاعدة: الأجهزة = 2^(32 − mask) − 2 (بنطرح عنوان الشبكة وعنوان البث).</div>
+      </div>
+
+      <!-- 7. NetTools link -->
+      <div class="card" id="nettools">
+        <h3>🌐 الأدوات الكاملة في NetTools</h3>
+        <p class="desc">بنك أسئلة CCNA، محاكي امتحان، معامل الشبكات، وحاسبات أكثر — كلها في تطبيق NetTools.</p>
+        <p style="margin-top:12px"><a class="btn gold" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">افتح NetTools ←</a></p>
+        <p style="margin-top:12px"><a href="https://amrmahdey3-dotcom.github.io/apps/">كل تطبيقات Amr Mahdey ←</a></p>
+        <p style="margin-top:8px"><a href="https://amrmahdey3-dotcom.github.io/ccna-learn/">موقع تعلّم CCNA بالعربي ←</a></p>
+        <p style="margin-top:8px"><a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية ←</a></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Developed by Amr Mahdey</b></p>
+    <p>أدوات مجانية — تعمل من المتصفح، من غير سيرفر ولا اشتراك.</p>
+    <p><a href="https://amrmahdey3-dotcom.github.io/apps/">amrmahdey3-dotcom.github.io/apps</a> · <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a> · <a href="https://github.com/amrmahdey3-dotcom/it-support-portfolio">GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ---------- theme ---------- */
+const root=document.documentElement;
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  const dark=root.getAttribute('data-theme')==='dark';
+  root.setAttribute('data-theme',dark?'light':'dark');
+  document.getElementById('themeBtn').textContent=dark?'🌙 ليلي':'☀️ نهاري';
+  try{localStorage.setItem('freetools-theme',dark?'light':'dark')}catch(e){}
+});
+try{if(localStorage.getItem('freetools-theme')==='dark'){root.setAttribute('data-theme','dark');document.getElementById('themeBtn').textContent='☀️ نهاري'}}catch(e){}
+
+/* ---------- helpers ---------- */
+function fmt(n){return Number(n).toLocaleString('en-US');}
+function ipToInt(p){return ((p[0]<<24)>>>0)+((p[1]<<16)>>>0)+((p[2]<<8)>>>0)+(p[3]>>>0);}
+function intToIp(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}
+function calcSubnetData(ip,cidr){
+  const parts=ip.trim().split('.');
+  if(parts.length!==4||parts.some(p=>p===''||!/^\d+$/.test(p)||+p<0||+p>255)) return {error:'ip'};
+  if(isNaN(cidr)||cidr<0||cidr>32) return {error:'cidr'};
+  const mask=cidr===0?0:((0xFFFFFFFF<<(32-cidr))>>>0);
+  const ipInt=ipToInt(parts.map(Number));
+  const net=(ipInt&mask)>>>0;
+  const bcast=(net|(~mask>>>0))>>>0;
+  const total=Math.pow(2,32-cidr);
+  let usable,first,last,note='';
+  if(cidr===32){usable=1;first=intToIp(net);last=intToIp(net);note='/32 عنوان مضيف واحد فقط.';}
+  else if(cidr===31){usable=2;first=intToIp(net);last=intToIp(bcast);note='/31 حالة خاصة (RFC 3021): العنوانان قابلان للاستخدام.';}
+  else{usable=total-2;first=intToIp(net+1);last=intToIp(bcast-1);}
+  return {mask:intToIp(mask),network:intToIp(net),broadcast:intToIp(bcast),total:total,usable:usable,first:first,last:last,note:note};
+}
+function calcSubnet(){
+  const err=document.getElementById('calcErr'),out=document.getElementById('calcOut');
+  err.innerHTML='';out.innerHTML='';
+  const ip=document.getElementById('ipIn').value;
+  const cidr=parseInt(document.getElementById('cidrIn').value,10);
+  const r=calcSubnetData(ip,cidr);
+  if(r.error==='ip'){err.innerHTML='<div class="error">عنوان IP غير صحيح — اكتب 4 أرقام بين 0 و 255 مفصولة بنقاط، مثال: 192.168.1.10</div>';return;}
+  if(r.error==='cidr'){err.innerHTML='<div class="error">الـ CIDR لازم يكون رقماً بين 0 و 32.</div>';return;}
+  out.innerHTML=
+    '<div class="row"><span>قناع الشبكة (Mask)</span><b>'+r.mask+'</b></div>'+
+    '<div class="row"><span>عنوان الشبكة (Network)</span><b>'+r.network+'</b></div>'+
+    '<div class="row"><span>عنوان البث (Broadcast)</span><b>'+r.broadcast+'</b></div>'+
+    '<div class="row"><span>إجمالي العناوين</span><b>'+fmt(r.total)+'</b></div>'+
+    '<div class="row"><span>الأجهزة القابلة للاستخدام</span><b>'+fmt(r.usable)+'</b></div>'+
+    '<div class="row"><span>أول جهاز</span><b>'+r.first+'</b></div>'+
+    '<div class="row"><span>آخر جهاز</span><b>'+r.last+'</b></div>'+
+    (r.note?'<div class="note">'+r.note+'</div>':'');
+}
+
+/* ---------- salary ladder (verified ladder only) ---------- */
+function salaryData(country,exp){
+  if(country==='EG'){
+    if(exp===0) return {range:'5,000 – 8,500 جنيه',note:'بداية — حسب الشركة. 8,500 جنيه هو الحد الأدنى القانوني للقطاع الخاص من 1 يناير 2027.'};
+    if(exp===1) return {range:'8,500 – 15,000 جنيه',note:'مع سنة خبرة — يصعد تدريجياً نحو 15,000 جنيه.'};
+    return {range:'15,000 – 20,000 جنيه',note:'بعد سنة أو سنتين خبرة — 15,000 جنيه، وأحياناً 20,000 جنيه.'};
+  }
+  const gulf={SA:{range:'~5,000 ريال سعودي (SAR)',note:'رقم استرشادي — وليس نطاق مسح.'},KW:{range:'~400 دينار كويتي (KWD)',note:'رقم استرشادي — وليس نطاق مسح.'},BH:{range:'~500 دينار بحريني (BHD)',note:'رقم استرشادي — وليس نطاق مسح.'},QA:{range:'~5,000 ريال قطري (QAR)',note:'رقم استرشادي — وليس نطاق مسح.'}};
+  return gulf[country]||gulf.SA;
+}
+function calcSalary(){
+  const country=document.getElementById('salCountry').value;
+  const exp=parseInt(document.getElementById('salExp').value,10);
+  const r=salaryData(country,exp);
+  document.getElementById('salOut').innerHTML=
+    '<div class="row big"><span>النطاق المتوقع</span><b>'+r.range+'</b></div>'+
+    '<div class="note">'+r.note+'</div>';
+}
+
+/* ---------- EOS ---------- */
+function eosData(wage,years){
+  if(isNaN(wage)||wage<0||isNaN(years)||years<0) return {error:true};
+  const first=Math.min(years,5)*0.5;
+  const rest=Math.max(0,years-5)*1;
+  return {months:first+rest,total:wage*(first+rest),first:first,rest:rest};
+}
+function calcEos(){
+  const err=document.getElementById('eosErr'),out=document.getElementById('eosOut');
+  err.innerHTML='';out.innerHTML='';
+  const wage=parseFloat(document.getElementById('eosWage').value);
+  const years=parseFloat(document.getElementById('eosYears').value);
+  const r=eosData(wage,years);
+  if(r.error){err.innerHTML='<div class="error">اكتب أجراً شهرياً وسنوات خدمة صحيحة (أرقام 0 أو أكثر).</div>';return;}
+  out.innerHTML=
+    '<div class="row"><span>أشهر مستحقة (أول 5 سنوات × 0.5)</span><b>'+r.first+'</b></div>'+
+    '<div class="row"><span>أشهر مستحقة (بعد 5 سنوات × 1)</span><b>'+r.rest+'</b></div>'+
+    '<div class="row big"><span>التقدير الاسترشادي</span><b>'+fmt(Math.round(r.total*100)/100)+'</b></div>'+
+    '<div class="note">تقدير استرشادي فقط — وليس مبلغاً نهائياً.</div>';
+}
+
+/* ---------- converters ---------- */
+const BYTE_UNITS={B:0,KB:1,MB:2,GB:3,TB:4};
+function bytesData(val,unit){
+  if(isNaN(val)||val<0) return {error:true};
+  const bytes=val*Math.pow(1024,BYTE_UNITS[unit]);
+  const out={};
+  Object.keys(BYTE_UNITS).forEach(u=>{out[u]=bytes/Math.pow(1024,BYTE_UNITS[u]);});
+  return out;
+}
+function fmtNum(n){return (Math.round(n*10000)/10000).toLocaleString('en-US');}
+function convertBytes(){
+  const val=parseFloat(document.getElementById('bytesVal').value);
+  const unit=document.getElementById('bytesUnit').value;
+  const r=bytesData(val,unit);
+  if(r.error){document.getElementById('bytesOut').innerHTML='<div class="error">اكتب قيمة صحيحة (0 أو أكثر).</div>';return;}
+  document.getElementById('bytesOut').innerHTML=
+    ['B','KB','MB','GB','TB'].map(u=>'<div class="row"><span>'+u+'</span><b>'+fmtNum(r[u])+'</b></div>').join('');
+}
+function speedData(val,unit){
+  if(isNaN(val)||val<0) return {error:true};
+  if(unit==='Mbps') return {Mbps:val,MBps:val/8};
+  return {Mbps:val*8,MBps:val};
+}
+function convertSpeed(){
+  const val=parseFloat(document.getElementById('speedVal').value);
+  const unit=document.getElementById('speedUnit').value;
+  const r=speedData(val,unit);
+  if(r.error){document.getElementById('speedOut').innerHTML='<div class="error">اكتب قيمة صحيحة (0 أو أكثر).</div>';return;}
+  document.getElementById('speedOut').innerHTML=
+    '<div class="row"><span>Mbps</span><b>'+fmtNum(r.Mbps)+'</b></div>'+
+    '<div class="row"><span>MB/s</span><b>'+fmtNum(r.MBps)+'</b></div>';
+}
+function tempData(val,unit){
+  if(isNaN(val)) return {error:true};
+  if(unit==='C') return {C:val,F:val*9/5+32};
+  return {C:(val-32)*5/9,F:val};
+}
+function convertTemp(){
+  const val=parseFloat(document.getElementById('tempVal').value);
+  const unit=document.getElementById('tempUnit').value;
+  const r=tempData(val,unit);
+  if(r.error){document.getElementById('tempOut').innerHTML='<div class="error">اكتب قيمة صحيحة.</div>';return;}
+  document.getElementById('tempOut').innerHTML=
+    '<div class="row"><span>°C (Celsius)</span><b>'+fmtNum(r.C)+'</b></div>'+
+    '<div class="row"><span>°F (Fahrenheit)</span><b>'+fmtNum(r.F)+'</b></div>';
+}
+
+/* ---------- password generator ---------- */
+function genPassword(){
+  const len=parseInt(document.getElementById('pwLen').value,10);
+  const useL=document.getElementById('pwLetters').checked;
+  const useN=document.getElementById('pwNumbers').checked;
+  const useS=document.getElementById('pwSymbols').checked;
+  const msg=document.getElementById('pwMsg');
+  let pool='';
+  if(useL) pool+='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if(useN) pool+='0123456789';
+  if(useS) pool+='!@#$%^&*()-_=+[]{};:,.?';
+  if(!pool){msg.textContent='اختر نوعاً واحداً على الأقل (حروف / أرقام / رموز).';return;}
+  msg.textContent='';
+  let pw='';
+  if(window.crypto&&window.crypto.getRandomValues){
+    const arr=new Uint32Array(len);
+    window.crypto.getRandomValues(arr);
+    for(let i=0;i<len;i++) pw+=pool[arr[i]%pool.length];
+  }else{
+    for(let i=0;i<len;i++) pw+=pool[Math.floor(Math.random()*pool.length)];
+  }
+  document.getElementById('pwOut').textContent=pw;
+}
+function copyPassword(){
+  const pw=document.getElementById('pwOut').textContent;
+  const msg=document.getElementById('pwMsg');
+  if(!pw||pw.indexOf('اضغط')===0){msg.textContent='ولّد كلمة مرور أولاً.';return;}
+  function done(){msg.textContent='✅ تم النسخ.';}
+  function fail(){msg.textContent='تعذر النسخ التلقائي — حدّد كلمة المرور وانسخها يدوياً.';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pw).then(done,fail);}
+  else{
+    const ta=document.createElement('textarea');ta.value=pw;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){fail();}
+    document.body.removeChild(ta);
+  }
+}
+
+/* ---------- init ---------- */
+calcSubnet();
+calcSalary();
+calcEos();
+convertBytes();
+convertSpeed();
+convertTemp();
+</script>
+</body>
+</html>
