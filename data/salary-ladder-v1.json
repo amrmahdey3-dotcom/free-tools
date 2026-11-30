@@ -1,0 +1,276 @@
+{
+  "meta": {
+    "source": "job-hunt-hub.html DEF_RANGES (Salary tab) + nettools.html SALARY_RANGES (career simulator)",
+    "appVersion": "round 31 / publish 19",
+    "extracted": "2026-11-30",
+    "note": "Hub DEF_RANGES is authoritative; where the Hub and NetTools disagree, the Hub wins. The job-search site SALARY_LADDER Gulf single indicative values are NOT in either app source — see diffs."
+  },
+  "egyptLadder": {
+    "currency": "EGP",
+    "track": "Internal Help Desk / IT support in Egyptian companies",
+    "startingPoints": [
+      7000,
+      8500
+    ],
+    "minimumWagePrivateSector": {
+      "amount": 8500,
+      "unit": "EGP gross / month",
+      "from": "2027-01-01",
+      "previous": {
+        "amount": 7000,
+        "until": "2026-12-31"
+      }
+    },
+    "climbsTo": 15000,
+    "with1to2YearsExperience": {
+      "min": 15000,
+      "max": 20000,
+      "note": "sometimes"
+    },
+    "hourlyWageNet": {
+      "amount": 34,
+      "currency": "EGP",
+      "from": "2027-01-01"
+    },
+    "annualIncrement": {
+      "rule": "at least 3% of the insurable wage",
+      "minimum": 350,
+      "currency": "EGP",
+      "from": "fiscal year 2027"
+    },
+    "sourceNote": "The 7,000 starting point is what November 2026 ads showed before the new minimum took effect; it is not a legal starting point after 1 January 2027. The 5,000 figure was removed 2026-11-30 (website-audit fix F-10): no listed research report contains an EGP 5,000 advertised figure (lowest verified is 7,000), and 5,000 was below the 7,000 legal minimum in force in Nov 2026. NOTE: hubRangesVerbatim / nettoolsCareerSimulatorRangesVerbatim / diffsVsJobSearchSiteSalaryLadder below still quote the pre-fix Hub and NetTools wording verbatim (including 5,000) — they are verbatim records, updated when those apps are fixed under F-10."
+  },
+  "egyptBpo": {
+    "currency": "EGP net / month",
+    "track": "BPO phone support, English B2/C1 (e.g. Teleperformance, New Cairo)",
+    "range": {
+      "min": 19000,
+      "max": 19500,
+      "includes": "KPIs"
+    },
+    "requirements": "No tech experience or certs required. B2/C1 English + university degree + flexibility for rotating and night shifts.",
+    "breakdown": {
+      "base": 13500,
+      "kpis": 5500,
+      "transport": "provided",
+      "quarterlyBonusUpTo": "EUR 195"
+    },
+    "frenchAccount": {
+      "range": {
+        "min": null,
+        "max": 31975
+      },
+      "requirement": "B2 French + B1 English",
+      "note": "A LANGUAGE premium, not a normal IT support salary."
+    }
+  },
+  "gulf": [
+    {
+      "id": "sa",
+      "region": "Saudi Arabia",
+      "role": "IT Support",
+      "range": {
+        "min": 7000,
+        "max": 10000
+      },
+      "currency": "SAR total / month",
+      "note": "Riyadh ad Nov 2026, 1+ year exp. Guides estimate from 4,500 to 7,000; Glassdoor base from 6,000 to 12,000, avg 8,000."
+    },
+    {
+      "id": "qa",
+      "region": "Qatar",
+      "role": "IT Support / Help Desk",
+      "range": {
+        "min": 3000,
+        "max": 4500
+      },
+      "currency": "QAR / month",
+      "note": "Doha ad. Indeed average ~4,214 (45 salaries, 4 Nov 2026). Legal minimum 1,800 total is a floor, not an IT salary."
+    },
+    {
+      "id": "kw",
+      "region": "Kuwait",
+      "role": "IT Support (fresh graduate)",
+      "range": {
+        "min": 250,
+        "max": 600
+      },
+      "currency": "KWD / month",
+      "confidence": "LOW",
+      "note": "No Nov 2026 IT-support ad found; general guides for fresh graduates, indicative only."
+    },
+    {
+      "id": "bh",
+      "region": "Bahrain",
+      "role": "IT Support (entry)",
+      "range": {
+        "min": 280,
+        "max": 400
+      },
+      "currency": "BHD / month",
+      "confidence": "LOW",
+      "note": "No Nov 2026 ad found; general guides: fresh graduates from 200 to 450, indicative only."
+    }
+  ],
+  "certificates": {
+    "payPremium": 0,
+    "note": "Certificates are \"preferred / Plus\" in the ads, not mandatory, so the calculator adds no pay premium for holding one. A+ and CCNA appear as a plus; some ads ask for completed CCNA courses or training, not the certificate."
+  },
+  "hubRangesVerbatim": [
+    {
+      "id": "eg",
+      "region": "Egypt",
+      "role": "IT Support / Help Desk (internal)",
+      "val": "from EGP 5,000 to 15,000 / month",
+      "note": "Ladder, not one flat number: companies start at 5,000 / 7,000 / 8,500 — 8,500 is the legal minimum from 1 Jan 2027 — and it climbs with experience and skills to 15,000; sometimes from 15,000 to 20,000 with 1–2 years. Nov 2026 ads. Certs \"preferred\", not mandatory."
+    },
+    {
+      "id": "egbpo",
+      "region": "Egypt",
+      "role": "BPO phone support, English B2/C1 (e.g. Teleperformance)",
+      "val": "from EGP 19,000 to 19,500 net / month incl. KPIs",
+      "note": "No tech experience or certs required. Base ~13,500 + KPIs ~5,500; transport provided."
+    },
+    {
+      "id": "egfr",
+      "region": "Egypt",
+      "role": "BPO, French B2 + English B1",
+      "val": "up to EGP 31,975 net / month",
+      "note": "A LANGUAGE premium, not a normal IT support salary."
+    },
+    {
+      "id": "sa",
+      "region": "Saudi Arabia",
+      "role": "IT Support",
+      "val": "from SAR 7,000 to 10,000 total / month",
+      "note": "Riyadh ad Nov 2026, 1+ year exp. Guides estimate from 4,500 to 7,000; Glassdoor base from 6,000 to 12,000, avg 8,000."
+    },
+    {
+      "id": "qa",
+      "region": "Qatar",
+      "role": "IT Support / Help Desk",
+      "val": "from QAR 3,000 to 4,500 / month",
+      "note": "Doha ad. Indeed average ~4,214 (45 salaries, 4 Nov 2026). Legal minimum 1,800 total is a floor, not an IT salary."
+    },
+    {
+      "id": "kw",
+      "region": "Kuwait",
+      "role": "IT Support (fresh graduate)",
+      "val": "from KWD 250 to 600 / month",
+      "note": "LOW confidence — no Nov 2026 IT-support ad found; general guides for fresh graduates, indicative only."
+    },
+    {
+      "id": "bh",
+      "region": "Bahrain",
+      "role": "IT Support (entry)",
+      "val": "from BHD 280 to 400 / month",
+      "note": "LOW confidence — no Nov 2026 ad found; general guides: fresh graduates from 200 to 450, indicative only."
+    }
+  ],
+  "nettoolsCareerSimulatorRangesVerbatim": [
+    {
+      "place": "مصر — دعم فني داخلي (سلّم: البداية حسب الشركة)",
+      "range": "من 5,000 إلى 15,000 جنيه / شهريًا",
+      "placeEn": "Egypt - Internal Help Desk (ladder: starting point varies by company)",
+      "rangeEn": "from 5,000 to 15,000 EGP / month"
+    },
+    {
+      "place": "مصر — دعم فني داخلي (خبرة 1–2 سنة، أحيانًا)",
+      "range": "من 15,000 إلى 20,000 جنيه / شهريًا",
+      "placeEn": "Egypt - Internal Help Desk (1-2 years experience, sometimes)",
+      "rangeEn": "from 15,000 to 20,000 EGP / month"
+    },
+    {
+      "place": "مصر — دعم هاتفي BPO بإنجليزية B2/C1 (مثل Teleperformance)",
+      "range": "من 19,000 إلى 19,500 جنيه صافي شامل KPIs",
+      "placeEn": "Egypt - BPO phone support, English B2/C1 (e.g. Teleperformance)",
+      "rangeEn": "from 19,000 to 19,500 EGP net including KPIs"
+    },
+    {
+      "place": "مصر — دعم هاتفي بحساب فرنسي (B2 فرنسي + B1 إنجليزي)",
+      "range": "حتى 31,975 جنيه صافي",
+      "placeEn": "Egypt - BPO French account (B2 French + B1 English)",
+      "rangeEn": "up to 31,975 EGP net"
+    },
+    {
+      "place": "مصر — الحد الأدنى للأجور، قطاع خاص (من 1 يناير 2027)",
+      "range": "8,500 جنيه إجمالي / شهريًا",
+      "placeEn": "Egypt - Minimum wage, private sector (from 1 Jan 2027)",
+      "rangeEn": "8,500 EGP gross / month"
+    },
+    {
+      "place": "السعودية — دعم فني (إعلان الرياض، خبرة +سنة)",
+      "range": "من 7,000 إلى 10,000 ر.س إجمالي / شهريًا",
+      "placeEn": "Saudi Arabia - IT support (Riyadh ad, 1+ year experience)",
+      "rangeEn": "from 7,000 to 10,000 SAR total / month"
+    },
+    {
+      "place": "السعودية — دعم فني مبتدئ (تقدير أدلة)",
+      "range": "من 4,500 إلى 7,000 ر.س / شهريًا",
+      "placeEn": "Saudi Arabia - Entry-level IT support (guide estimate)",
+      "rangeEn": "from 4,500 to 7,000 SAR / month"
+    },
+    {
+      "place": "قطر — دعم فني (إعلان الدوحة؛ متوسط Indeed 4,214)",
+      "range": "من 3,000 إلى 4,500 ر.ق / شهريًا",
+      "placeEn": "Qatar - IT support (Doha ad; Indeed average 4,214)",
+      "rangeEn": "from 3,000 to 4,500 QAR / month"
+    },
+    {
+      "place": "الكويت — دعم فني (ثقة منخفضة — أدلة عامة فقط)",
+      "range": "من 250 إلى 600 د.ك / شهريًا",
+      "placeEn": "Kuwait - IT support (low confidence - general guides only)",
+      "rangeEn": "from 250 to 600 KWD / month"
+    },
+    {
+      "place": "البحرين — دعم فني (ثقة منخفضة — أدلة عامة فقط)",
+      "range": "من 200 إلى 450 د.ب / شهريًا",
+      "placeEn": "Bahrain - IT support (low confidence - general guides only)",
+      "rangeEn": "from 200 to 450 BHD / month"
+    }
+  ],
+  "diffsVsJobSearchSiteSalaryLadder": [
+    {
+      "field": "sa.indicative",
+      "site": "SAR 5,000 (single indicative value)",
+      "hub": "SAR 7,000–10,000 total / month (Riyadh ad, 1+ yr); guides 4,500–7,000",
+      "verdict": "CONFLICT — site value is below the Hub ad range (though inside the guide estimate 4,500–7,000). Hub wins: replace with Hub range."
+    },
+    {
+      "field": "kw.indicative",
+      "site": "KWD 400 (single indicative value)",
+      "hub": "KWD 250–600 / month, LOW confidence",
+      "verdict": "WITHIN RANGE — site value falls inside the Hub range, but the Hub range (with LOW-confidence note) is authoritative."
+    },
+    {
+      "field": "bh.indicative",
+      "site": "BHD 500 (single indicative value)",
+      "hub": "BHD 280–400 / month, LOW confidence (NetTools career simulator: 200–450)",
+      "verdict": "CONFLICT — site value 500 is ABOVE both app ranges (Hub max 400, NetTools max 450). Hub wins: replace with Hub range."
+    },
+    {
+      "field": "qa.indicative",
+      "site": "QAR 5,000 (single indicative value)",
+      "hub": "QAR 3,000–4,500 / month (Doha ad; Indeed avg ~4,214)",
+      "verdict": "CONFLICT — site value 5,000 is ABOVE the Hub range max 4,500. Hub wins: replace with Hub range."
+    },
+    {
+      "field": "eg.rows",
+      "site": "rows 0:{5000–8500} 1:{8500–15000} 2:{15000–20000}",
+      "hub": "ladder starts 5,000 / 7,000 / 8,500, climbs to 15,000, sometimes 15,000–20,000 with 1–2 yrs",
+      "verdict": "CONSISTENT — site rows match the Hub ladder."
+    },
+    {
+      "field": "bpo.rows",
+      "site": "19,000–19,500 net for all rows",
+      "hub": "19,000–19,500 net incl. KPIs",
+      "verdict": "CONSISTENT."
+    },
+    {
+      "field": "hub-vs-nettools gulf",
+      "site": "—",
+      "hub": "SA ad 7,000–10,000; NetTools adds a second Saudi row (entry-level guide estimate 4,500–7,000) and Bahrain 200–450 vs Hub 280–400",
+      "verdict": "MINOR DIFFERENCE — NetTools career simulator carries one extra Saudi entry-level row and a wider Bahrain range (200–450 vs Hub 280–400). Hub wins on conflicts; the extra Saudi entry-level row is supplementary, not conflicting."
+    }
+  ]
+}

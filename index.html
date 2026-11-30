@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
+<script>try{var __l=localStorage.getItem("amr-lang-v1")||"en";document.documentElement.lang=__l;document.documentElement.dir=(__l==="ar")?"rtl":"ltr";}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أدوات مجانية — Free Tools | Amr Mahdey</title>
+<title>Free Tools | Amr Mahdey</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1B33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23FFD666' font-family='sans-serif' font-weight='bold'%3E%D9%85%3C/text%3E%3C/svg%3E">
-<meta name="description" content="أدوات مجانية بالعربي: حاسبة Subnetting، سلّم المرتبات، حاسبة مكافأة نهاية الخدمة، محوّلات وحدات، مولّد كلمات مرور، وجدول IP / CIDR. تعمل من المتصفح، من غير تسجيل.">
+<meta name="description" content="Free tools: Subnetting calculator, salary ladder, end-of-service calculator, unit converters, password generator, and IP / CIDR table. Runs in the browser, no sign-up.">
 <style>
 :root{
   --navy-950:#0A1B33; --navy-900:#10233F; --navy-800:#16365C; --brand:#1F4E8C; --brand-2:#2E6DB4;
@@ -67,6 +68,13 @@ input[type="range"]{width:100%;padding:0}
 .note{background:var(--gold-soft);border:1px solid var(--gold-500);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.95rem}
 .formula{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:.95rem;direction:ltr;text-align:center}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
+/* LANG-FIX 2026-11-30: English table text is wider than the Arabic (e.g. the
+   CIDR /31 note); without this, auto-layout tables grow past their 340px
+   card and past the viewport (456px at 1280px). Same display:block +
+   overflow-x:auto the file already uses below 560px, extended to all widths
+   so a table scrolls inside its card instead of overflowing it. */
+.card table{display:block;overflow-x:auto;max-width:100%}
+.grid.tools>*{min-width:0}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:start}
 th{word-break:keep-all;overflow-wrap:normal}
 #cidr th:last-child{min-width:110px;white-space:nowrap}
@@ -225,53 +233,63 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 .amr-stats-bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--brand,#1F4E8C),var(--gold-500,#E9B949))}
 .amr-stats-daysline{font-size:.92rem;color:var(--muted,#5B6B7C);margin:0 0 10px}
 .amr-stats-sub{font-size:.82rem;color:var(--muted,#5B6B7C);font-weight:400}
+
+/* LANG-FIX 2026-11-30: language dropdown (portal pattern, lines 47-60). */
+.lang-wrap{position:relative;flex:none}
+#langBtn::after{content:"\25be";font-size:11px;line-height:1}
+.lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:190px;max-width:calc(100vw - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(10,27,51,.25);padding:6px;z-index:50}
+.lang-menu [role="menuitemradio"]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 12px;background:none;border:0;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:start;font-family:inherit}
+.lang-menu [role="menuitemradio"]:hover,.lang-menu [role="menuitemradio"]:focus-visible{background:var(--surface-2)}
+.lang-menu [role="menuitemradio"] .lang-check{visibility:hidden;color:var(--brand);font-weight:800}
+.lang-menu [role="menuitemradio"].on .lang-check{visibility:visible}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap topbar">
-    <a class="brand" href="#top">أدوات مجانية <span>Free Tools</span></a>
+    <a class="brand" href="#top" data-i18n="brand">Free Tools <span>Amr Mahdey</span></a>
     <nav>
-      <a href="#subnet">Subnetting</a>
-      <a href="#salary">المرتبات</a>
-      <a href="#eos">نهاية الخدمة</a>
-      <a href="#convert">المحوّلات</a>
-      <a href="#password">كلمة المرور</a>
-      <a href="#cidr">جدول CIDR</a>
+      <a href="#subnet" data-i18n="navSubnet">Subnetting</a>
+      <a href="#salary" data-i18n="navSalary">Salary ladder</a>
+      <a href="#eos" data-i18n="navEos">End of service</a>
+      <a href="#convert" data-i18n="navConvert">Converters</a>
+      <a href="#password" data-i18n="navPassword">Password</a>
+      <a href="#cidr" data-i18n="navCidr">CIDR table</a>
     </nav>
-    <button class="btn" id="themeBtn" type="button">🌙 ليلي</button>
+    <button class="btn" id="themeBtn" type="button"><span id="themeLabel">🌙 Dark mode</span></button>
+    <div class="lang-wrap"><button class="btn" id="langBtn" type="button" aria-label="Language" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">🌐 <span id="langLabel">English</span></button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
   </div>
 </header>
 <!-- Compact cross-links header row. On the CURRENT site's link, add aria-current="page". -->
-<nav class="amui-xnav" aria-label="مواقع عمرو مهدي">
+<nav class="amui-xnav" aria-label="Amr Mahdey's sites">
   <div class="amui-xnav-row">
-    <a class="amui-xnav-brand" href="https://amrmahdey3-dotcom.github.io/apps/">عمرو مهدي <span>• تطبيقات</span></a>
+    <a class="amui-xnav-brand" href="https://amrmahdey3-dotcom.github.io/apps/" data-i18n="xnavBrand">Amr Mahdey <span>• Apps</span></a>
     <span class="amui-xnav-sep" aria-hidden="true">|</span>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/ccna-learn/">تعلم CCNA</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/job-search/">البحث عن شغل</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/hr-personnel/">شؤون الموظفين</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/free-tools/" aria-current="page">أدوات مجانية</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/personal-portfolio/">الملف الشخصي</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/apps-store/">متجر التطبيقات</a>
-    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/English-Learn/">تعلم الإنجليزية</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/ccna-learn/" data-i18n="xnavCCNA">Learn CCNA</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/cv-builder-site/" data-i18n="xnavCV">CV Builder</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/job-search/" data-i18n="xnavJob">Job Search</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/hr-personnel/" data-i18n="xnavHR">Personnel Affairs</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/free-tools/" aria-current="page" data-i18n="xnavFree">Free Tools</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/personal-portfolio/" data-i18n="xnavPortfolio">Portfolio</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/apps-store/" data-i18n="xnavStore">Apps Store</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/English-Learn/" data-i18n="xnavEnglish">Learn English</a>
   </div>
 </nav>
 
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <h1>أدوات مجانية <span>بالعربي</span> — من غير تسجيل</h1>
-    <p>حاسبة Subnetting، سلّم المرتبات، حاسبة مكافأة نهاية الخدمة، محوّلات وحدات، مولّد كلمات مرور، وجدول CIDR — كل الحسابات تتم على جهازك، من غير سيرفر ومن غير فلوس.</p>
+    <h1 data-i18n="heroTitle">Free Tools <span>— no sign-up</span></h1>
+    <p data-i18n="heroLead">Subnetting calculator, salary ladder, end-of-service calculator, unit converters, password generator, and CIDR table — every calculation happens on your device, with no server and no cost.</p>
     <div class="cta">
-      <a class="btn gold" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">الأدوات الكاملة في NetTools ←</a>
-      <a class="btn" href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#fff;background:transparent;border-color:#fff">كل التطبيقات</a>
+      <a class="btn gold" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html" data-i18n="ctaNet">Full tools in NetTools →</a>
+      <a class="btn" href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#fff;background:transparent;border-color:#fff" data-i18n="ctaApps">All apps</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>6</b><span>أدوات تعمل مباشرة في المتصفح</span></div>
-      <div class="stat"><b>0</b><span>جنيه — مجاني بالكامل</span></div>
-      <div class="stat"><b>0</b><span>حساب أو تسجيل مطلوب</span></div>
-      <div class="stat"><b>100%</b><span>يعمل على الموبايل والكمبيوتر</span></div>
+      <div class="stat"><b>6</b><span data-i18n="stat1">tools that run right in the browser</span></div>
+      <div class="stat"><b>0</b><span data-i18n="stat2">EGP — completely free</span></div>
+      <div class="stat"><b>0</b><span data-i18n="stat3">account or sign-up required</span></div>
+      <div class="stat"><b>100%</b><span data-i18n="stat4">works on mobile and computer</span></div>
     </div>
   </div>
 </section>
@@ -282,113 +300,114 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 
       <!-- 1. Subnetting -->
       <div class="card" id="subnet">
-        <h3>🧮 حاسبة Subnetting</h3>
-        <p class="desc">اكتب عنوان IP والـ CIDR، واحصل على الشبكة والبث وعدد الأجهزة.</p>
+        <h3 data-i18n="subTitle">🧮 Subnetting Calculator</h3>
+        <p class="desc" data-i18n="subDesc">Enter an IP address and CIDR, and get the network, broadcast, and host count.</p>
         <div class="calc-grid">
-          <div><label for="ipIn">عنوان IP</label><input id="ipIn" type="text" value="192.168.1.10" dir="ltr" placeholder="192.168.1.10"></div>
-          <div><label for="cidrIn">الـ CIDR (‎/mask)</label><input id="cidrIn" type="number" min="0" max="32" value="26" dir="ltr"></div>
+          <div><label for="ipIn" data-i18n="subIpLabel">IP address</label><input id="ipIn" type="text" value="192.168.1.10" dir="ltr" placeholder="192.168.1.10"></div>
+          <div><label for="cidrIn" data-i18n="subCidrLabel">CIDR (/mask)</label><input id="cidrIn" type="number" min="0" max="32" value="26" dir="ltr"></div>
         </div>
-        <div class="actions"><button class="btn primary" type="button" onclick="calcSubnet()">احسب</button></div>
+        <div class="actions"><button class="btn primary" type="button" onclick="calcSubnet()" data-i18n="calcBtn">Calculate</button></div>
         <div id="calcErr"></div>
         <div class="result" id="calcOut"></div>
-        <div class="note">القاعدة: عدد الأجهزة = 2^(32 − mask) − 2. مثال: ‎/26‎ = 64 عنواناً ناقص 2 = <b>62 جهازاً</b>.</div>
+        <div class="note" data-i18n="subNote">Rule: hosts = 2^(32 − mask) − 2. Example: /26 = 64 addresses minus 2 = <b>62 hosts</b>.</div>
       </div>
 
       <!-- 2. Salary ladder -->
       <div class="card" id="salary">
-        <h3>💼 سلّم المرتبات — دعم فني</h3>
-        <p class="desc">اختر الدولة وسنوات الخبرة، وشوف النطاق المتوقع. أرقام موثقة، الحد الأدنى أولاً.</p>
+        <h3 data-i18n="salTitle">💼 Salary Ladder — IT Support</h3>
+        <p class="desc" data-i18n="salDesc">Choose the country and years of experience to see the expected range. Verified figures, minimum first.</p>
         <div class="calc-grid">
-          <div><label for="salCountry">الدولة</label>
+          <div><label for="salCountry" data-i18n="salCountryLabel">Country</label>
             <select id="salCountry">
-              <option value="EG">مصر (Egypt)</option>
-              <option value="SA">السعودية (Saudi Arabia)</option>
-              <option value="KW">الكويت (Kuwait)</option>
-              <option value="BH">البحرين (Bahrain)</option>
-              <option value="QA">قطر (Qatar)</option>
+              <option value="EG" data-i18n="cEG">Egypt</option>
+              <option value="FR" data-i18n="cFR">Egypt — French account (B2 French + B1 English)</option>
+              <option value="SA" data-i18n="cSA">Saudi Arabia</option>
+              <option value="KW" data-i18n="cKW">Kuwait</option>
+              <option value="BH" data-i18n="cBH">Bahrain</option>
+              <option value="QA" data-i18n="cQA">Qatar</option>
             </select></div>
-          <div><label for="salExp">سنوات الخبرة</label>
+          <div><label for="salExp" data-i18n="salExpLabel">Years of experience</label>
             <select id="salExp">
-              <option value="0">0 — بداية</option>
-              <option value="1">1 سنة</option>
-              <option value="2">سنتان أو أكثر</option>
+              <option value="0" data-i18n="salExp0">0 — starting out</option>
+              <option value="1" data-i18n="salExp1">1 year</option>
+              <option value="2" data-i18n="salExp2">2 years or more</option>
             </select></div>
         </div>
-        <div class="actions"><button class="btn primary" type="button" onclick="calcSalary()">اعرض النطاق</button></div>
+        <div class="actions"><button class="btn primary" type="button" onclick="calcSalary()" data-i18n="salBtn">Show the range</button></div>
         <div class="result" id="salOut"></div>
-        <div class="note">مصر: يبدأ من <b>5,000 أو 7,000 أو 8,500 جنيه</b> حسب الشركة، و<b>8,500 جنيه</b> هو الحد الأدنى القانوني للقطاع الخاص من <b>1 يناير 2027</b>، ويصعد إلى <b>15,000</b> وأحياناً <b>20,000</b> بعد سنة أو سنتين خبرة. أرقام الخليج استرشادية وليست نطاقات مسحية — راجع الإعلان وتكلفة المعيشة قبل القبول.</div>
+        <div class="note" data-i18n="salNote">Egypt: starts at <b>EGP 5,000, 7,000 or 8,500</b> depending on the company, and <b>EGP 8,500</b> is the legal private-sector minimum from <b>1 January 2027</b>, rising to <b>15,000</b> and sometimes <b>20,000</b> after one or two years of experience. Gulf figures are indicative, not survey ranges — check the job ad and the cost of living before accepting.</div>
       </div>
 
       <!-- 3. EOS -->
       <div class="card" id="eos">
-        <h3>🏁 حاسبة مكافأة نهاية الخدمة (EOS)</h3>
-        <p class="desc">تقدير استرشادي لمكافأة نهاية الخدمة حسب الأجر الشهري وسنوات الخدمة.</p>
+        <h3 data-i18n="eosTitle">🏁 End-of-Service (EOS) Calculator</h3>
+        <p class="desc" data-i18n="eosDesc">An indicative estimate of the end-of-service benefit, based on monthly wage and years of service.</p>
         <div class="calc-grid">
-          <div><label for="eosWage">الأجر الشهري</label><input id="eosWage" type="number" min="0" value="5000" dir="ltr" placeholder="5000"></div>
-          <div><label for="eosYears">سنوات الخدمة</label><input id="eosYears" type="number" min="0" step="0.5" value="6" dir="ltr" placeholder="6"></div>
+          <div><label for="eosWage" data-i18n="eosWageLabel">Monthly wage</label><input id="eosWage" type="number" min="0" value="5000" dir="ltr" placeholder="5000"></div>
+          <div><label for="eosYears" data-i18n="eosYearsLabel">Years of service</label><input id="eosYears" type="number" min="0" step="0.5" value="6" dir="ltr" placeholder="6"></div>
         </div>
-        <div class="actions"><button class="btn primary" type="button" onclick="calcEos()">احسب التقدير</button></div>
+        <div class="actions"><button class="btn primary" type="button" onclick="calcEos()" data-i18n="eosBtn">Calculate the estimate</button></div>
         <div id="eosErr"></div>
         <div class="result" id="eosOut"></div>
         <div class="formula">EOS = wage × (0.5 × first 5 years + 1 × years after 5)</div>
-        <div class="note">⚠️ <b>تقدير استرشادي فقط</b> — نصف شهر عن كل سنة من أول 5 سنوات، وشهر كامل عن كل سنة بعدها. النتيجة النهائية تعتمد على عقدك ونظام جهة العمل وقانون العمل المطبق — راجع إدارة الموارد البشرية قبل اتخاذ أي قرار.</div>
+        <div class="note" data-i18n="eosNote">⚠️ <b>Indicative estimate only</b> — half a month for each year of the first 5 years, and a full month for each year after that. The final amount depends on your contract, your employer's system, and the labour law that applies — check with HR before making any decision.</div>
       </div>
 
       <!-- 4. Converters -->
       <div class="card" id="convert">
-        <h3>🔄 المحوّلات</h3>
-        <p class="desc">وحدات التخزين، وسرعة الشبكة، ودرجة الحرارة — كلها في مكان واحد.</p>
-        <h4 style="margin-top:6px">وحدات التخزين (أساس 1024)</h4>
+        <h3 data-i18n="convTitle">🔄 Converters</h3>
+        <p class="desc" data-i18n="convDesc">Storage units, network speed, and temperature — all in one place.</p>
+        <h4 style="margin-top:6px" data-i18n="convStorageH">Storage units (base 1024)</h4>
         <div class="calc-grid">
-          <div><label for="bytesVal">القيمة</label><input id="bytesVal" type="number" min="0" value="1024" dir="ltr"></div>
-          <div><label for="bytesUnit">الوحدة</label>
+          <div><label for="bytesVal" data-i18n="convValueLabel">Value</label><input id="bytesVal" type="number" min="0" value="1024" dir="ltr"></div>
+          <div><label for="bytesUnit" data-i18n="convUnitLabel">Unit</label>
             <select id="bytesUnit"><option value="B">Bytes</option><option value="KB">KB</option><option value="MB" selected>MB</option><option value="GB">GB</option><option value="TB">TB</option></select></div>
         </div>
-        <div class="actions" style="margin-top:10px"><button class="btn primary" type="button" onclick="convertBytes()">حوّل</button></div>
+        <div class="actions" style="margin-top:10px"><button class="btn primary" type="button" onclick="convertBytes()" data-i18n="convBtn">Convert</button></div>
         <div class="result" id="bytesOut"></div>
-        <h4 style="margin-top:18px">سرعة الشبكة: Mbps ↔ MB/s</h4>
+        <h4 style="margin-top:18px" data-i18n="convSpeedH">Network speed: Mbps ↔ MB/s</h4>
         <div class="calc-grid">
-          <div><label for="speedVal">القيمة</label><input id="speedVal" type="number" min="0" value="100" dir="ltr"></div>
-          <div><label for="speedUnit">الوحدة</label>
+          <div><label for="speedVal" data-i18n="convValueLabel">Value</label><input id="speedVal" type="number" min="0" value="100" dir="ltr"></div>
+          <div><label for="speedUnit" data-i18n="convUnitLabel">Unit</label>
             <select id="speedUnit"><option value="Mbps" selected>Mbps</option><option value="MBps">MB/s</option></select></div>
         </div>
-        <div class="actions" style="margin-top:10px"><button class="btn primary" type="button" onclick="convertSpeed()">حوّل</button></div>
+        <div class="actions" style="margin-top:10px"><button class="btn primary" type="button" onclick="convertSpeed()" data-i18n="convBtn">Convert</button></div>
         <div class="result" id="speedOut"></div>
-        <p style="font-size:.92rem;color:var(--muted);margin-top:6px">القاعدة: 1 بايت = 8 بت، فـ MB/s = Mbps ÷ 8.</p>
-        <h4 style="margin-top:18px">درجة الحرارة: Celsius ↔ Fahrenheit</h4>
+        <p style="font-size:.92rem;color:var(--muted);margin-top:6px" data-i18n="convSpeedNote">Rule: 1 byte = 8 bits, so MB/s = Mbps ÷ 8.</p>
+        <h4 style="margin-top:18px" data-i18n="convTempH">Temperature: Celsius ↔ Fahrenheit</h4>
         <div class="calc-grid">
-          <div><label for="tempVal">القيمة</label><input id="tempVal" type="number" value="0" dir="ltr"></div>
-          <div><label for="tempUnit">الوحدة</label>
+          <div><label for="tempVal" data-i18n="convValueLabel">Value</label><input id="tempVal" type="number" value="0" dir="ltr"></div>
+          <div><label for="tempUnit" data-i18n="convUnitLabel">Unit</label>
             <select id="tempUnit"><option value="C" selected>°C (Celsius)</option><option value="F">°F (Fahrenheit)</option></select></div>
         </div>
-        <div class="actions" style="margin-top:10px"><button class="btn primary" type="button" onclick="convertTemp()">حوّل</button></div>
+        <div class="actions" style="margin-top:10px"><button class="btn primary" type="button" onclick="convertTemp()" data-i18n="convBtn">Convert</button></div>
         <div class="result" id="tempOut"></div>
       </div>
 
       <!-- 5. Password generator -->
       <div class="card" id="password">
-        <h3>🔑 مولّد كلمات المرور</h3>
-        <p class="desc">كلمة مرور عشوائية قوية — تُولَّد على جهازك فقط، ولا تُرسل لأي مكان.</p>
-        <label for="pwLen">الطول: <span class="slider-val" id="pwLenVal">16</span> حرفاً</label>
+        <h3 data-i18n="pwTitle">🔑 Password Generator</h3>
+        <p class="desc" data-i18n="pwDesc">A strong random password — generated on your device only, and never sent anywhere.</p>
+        <label for="pwLen"><span data-i18n="pwLenPre">Length:</span> <span class="slider-val" id="pwLenVal">16</span> <span data-i18n="pwLenPost">characters</span></label>
         <input id="pwLen" type="range" min="8" max="32" value="16" oninput="document.getElementById('pwLenVal').textContent=this.value">
-        <label class="check"><input type="checkbox" id="pwLetters" checked> حروف (A–Z ، a–z)</label>
-        <label class="check"><input type="checkbox" id="pwNumbers" checked> أرقام (0–9)</label>
-        <label class="check"><input type="checkbox" id="pwSymbols" checked> رموز (!@#$%…)</label>
+        <label class="check"><input type="checkbox" id="pwLetters" checked> <span data-i18n="pwLetters">Letters (A–Z, a–z)</span></label>
+        <label class="check"><input type="checkbox" id="pwNumbers" checked> <span data-i18n="pwNumbers">Numbers (0–9)</span></label>
+        <label class="check"><input type="checkbox" id="pwSymbols" checked> <span data-i18n="pwSymbols">Symbols (!@#$%…)</span></label>
         <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn primary" type="button" onclick="genPassword()">ولّد كلمة مرور</button>
-          <button class="btn" type="button" onclick="copyPassword()">📋 نسخ</button>
+          <button class="btn primary" type="button" onclick="genPassword()" data-i18n="pwGenBtn">Generate a password</button>
+          <button class="btn" type="button" onclick="copyPassword()" data-i18n="pwCopyBtn">📋 Copy</button>
         </div>
-        <div class="pw-out" id="pwOut">اضغط زر "ولّد كلمة مرور"</div>
+        <div class="pw-out" id="pwOut">Press "Generate a password"</div>
         <div id="pwMsg" style="margin-top:8px;font-size:.92rem"></div>
-        <div class="note">نصيحة: استخدم كلمة مرور مختلفة لكل حساب، واحفظها في مدير كلمات مرور، ولا تشاركها مع أحد.</div>
+        <div class="note" data-i18n="pwTip">Tip: use a different password for every account, keep them in a password manager, and never share them with anyone.</div>
       </div>
 
       <!-- 6. CIDR table -->
       <div class="card" id="cidr">
-        <h3>📋 جدول IP / CIDR السريع</h3>
-        <p class="desc">أشهر البادئات — من ‎/16‎ للشبكات الكبيرة إلى ‎/32‎ لعنوان مضيف واحد — القناع وعدد الأجهزة القابلة للاستخدام.</p>
+        <h3 data-i18n="cidrTitle">📋 Quick IP / CIDR Table</h3>
+        <p class="desc" data-i18n="cidrDesc">The most common prefixes — from /16 for large networks to /32 for a single host address — with the mask and the number of usable hosts.</p>
         <table>
-          <tr><th>البادئة</th><th class="num">القناع</th><th class="num">إجمالي العناوين</th><th class="num">أجهزة متاحة</th></tr>
+          <tr><th data-i18n="cidrTh1">Prefix</th><th class="num" data-i18n="cidrTh2">Mask</th><th class="num" data-i18n="cidrTh3">Total addresses</th><th class="num" data-i18n="cidrTh4">Usable hosts</th></tr>
           <tr><td class="num">/16</td><td class="num">255.255.0.0</td><td class="num">65,536</td><td class="num">65,534</td></tr>
           <tr><td class="num">/20</td><td class="num">255.255.240.0</td><td class="num">4,096</td><td class="num">4,094</td></tr>
           <tr><td class="num">/21</td><td class="num">255.255.248.0</td><td class="num">2,048</td><td class="num">2,046</td></tr>
@@ -401,89 +420,84 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
           <tr><td class="num">/28</td><td class="num">255.255.255.240</td><td class="num">16</td><td class="num">14</td></tr>
           <tr><td class="num">/29</td><td class="num">255.255.255.248</td><td class="num">8</td><td class="num">6</td></tr>
           <tr><td class="num">/30</td><td class="num">255.255.255.252</td><td class="num">4</td><td class="num">2</td></tr>
-          <tr><td class="num">/31</td><td class="num">255.255.255.254</td><td class="num">2</td><td class="num">2 (حالة خاصة RFC 3021 — بلا عنوان شبكة أو بث)</td></tr>
-          <tr><td class="num">/32</td><td class="num">255.255.255.255</td><td class="num">1</td><td class="num">1 (عنوان مضيف واحد)</td></tr>
+          <tr><td class="num">/31</td><td class="num">255.255.255.254</td><td class="num">2</td><td class="num" data-i18n="cidr31">2 (special case RFC 3021 — no network or broadcast address)</td></tr>
+          <tr><td class="num">/32</td><td class="num">255.255.255.255</td><td class="num">1</td><td class="num" data-i18n="cidr32">1 (a single host address)</td></tr>
         </table>
-        <div class="note">القاعدة: الأجهزة = 2^(32 − mask) − 2 (بنطرح عنوان الشبكة وعنوان البث).</div>
+        <div class="note" data-i18n="cidrNote">Rule: hosts = 2^(32 − mask) − 2 (subtract the network address and the broadcast address).</div>
       </div>
 
       <!-- 8. Common ports -->
       <div class="card" id="ports">
-        <h3>🔌 جدول المنافذ الشائعة — احفظها، ستقابلك في كل عطل</h3>
-        <p class="desc">المنفذ رقم يعرّف الخدمة: عندما يتصل جهازك بموقع ويب، فهو يتصل بالمنفذ 443. المنافذ 0–1023 منافذ نظام معروفة، و1024–49151 منافذ مسجلة، و49152–65535 منافذ ديناميكية لا يخصصها IANA لأي خدمة. المصدر: سجل IANA الرسمي للمنافذ.</p>
+        <h3 data-i18n="portsTitle">🔌 Common Ports Table — memorise them, you will meet them in every fault</h3>
+        <p class="desc" data-i18n="portsDesc">A port number identifies the service: when your device connects to a website, it connects to port 443. Ports 0–1023 are well-known system ports, 1024–49151 are registered ports, and 49152–65535 are dynamic ports that IANA assigns to no service. Source: the official IANA port registry.</p>
         <table>
-          <tr><th>المنفذ</th><th>الخدمة</th><th>تستخدم في</th></tr>
-          <tr><td class="num">20 / 21</td><td>FTP</td><td>نقل الملفات (20 للبيانات، 21 للأوامر) — بلا تشفير</td></tr>
-          <tr><td class="num">22</td><td>SSH</td><td>دخول بعيد مشفّر + نقل ملفات آمن</td></tr>
-          <tr><td class="num">23</td><td>Telnet</td><td>دخول بعيد قديم بلا تشفير — لا تستخدمه، استخدم SSH</td></tr>
-          <tr><td class="num">25</td><td>SMTP</td><td>البريد بين الخوادم</td></tr>
-          <tr><td class="num">53</td><td>DNS</td><td>تحويل أسماء المواقع إلى عناوين IP</td></tr>
-          <tr><td class="num">67 / 68</td><td>DHCP</td><td>توزيع عناوين IP ‏(67 الخادم، 68 العميل)</td></tr>
-          <tr><td class="num">69</td><td>TFTP</td><td>نقل ملفات بسيط لصور الأجهزة</td></tr>
-          <tr><td class="num">80</td><td>HTTP</td><td>الويب بلا تشفير</td></tr>
-          <tr><td class="num">110 / 995</td><td>POP3 / POP3S</td><td>استقبال البريد (995 النسخة المشفرة)</td></tr>
-          <tr><td class="num">123</td><td>NTP</td><td>ضبط الوقت بين الأجهزة</td></tr>
-          <tr><td class="num">143 / 993</td><td>IMAP / IMAPS</td><td>استقبال بريد يبقى على الخادم (993 النسخة المشفرة)</td></tr>
-          <tr><td class="num">161 / 162</td><td>SNMP</td><td>مراقبة أجهزة الشبكة (161 استعلام، 162 تنبيه)</td></tr>
-          <tr><td class="num">389 / 636</td><td>LDAP / LDAPS</td><td>دليل المستخدمين — Active Directory ‏(636 النسخة المشفرة)</td></tr>
-          <tr><td class="num">443</td><td>HTTPS</td><td>الويب المشفّر</td></tr>
-          <tr><td class="num">445</td><td>SMB</td><td>مشاركة ملفات وطابعات ويندوز</td></tr>
-          <tr><td class="num">587</td><td>SMTP submission</td><td>إرسال البريد من جهازك</td></tr>
-          <tr><td class="num">3389</td><td>RDP</td><td>التحكم في جهاز ويندوز عن بُعد</td></tr>
-          <tr><td class="num">3306 / 5432</td><td>MySQL / PostgreSQL</td><td>قواعد البيانات</td></tr>
-          <tr><td class="num">8080</td><td>HTTP alternate</td><td>خادم ويب بديل أو تطوير</td></tr>
+          <tr><th data-i18n="portsTh1">Port</th><th data-i18n="portsTh2">Service</th><th data-i18n="portsTh3">Used for</th></tr>
+          <tr><td class="num">20 / 21</td><td>FTP</td><td data-i18n="portFtp">File transfer (20 for data, 21 for commands) — unencrypted</td></tr>
+          <tr><td class="num">22</td><td>SSH</td><td data-i18n="portSsh">Encrypted remote access + secure file transfer</td></tr>
+          <tr><td class="num">23</td><td>Telnet</td><td data-i18n="portTelnet">Old remote access with no encryption — do not use it, use SSH</td></tr>
+          <tr><td class="num">25</td><td>SMTP</td><td data-i18n="portSmtp">Mail between servers</td></tr>
+          <tr><td class="num">53</td><td>DNS</td><td data-i18n="portDns">Translating website names into IP addresses</td></tr>
+          <tr><td class="num">67 / 68</td><td>DHCP</td><td data-i18n="portDhcp">Handing out IP addresses (67 server, 68 client)</td></tr>
+          <tr><td class="num">69</td><td>TFTP</td><td data-i18n="portTftp">Simple file transfer for device images</td></tr>
+          <tr><td class="num">80</td><td>HTTP</td><td data-i18n="portHttp">The web, unencrypted</td></tr>
+          <tr><td class="num">110 / 995</td><td>POP3 / POP3S</td><td data-i18n="portPop3">Receiving mail (995 is the encrypted version)</td></tr>
+          <tr><td class="num">123</td><td>NTP</td><td data-i18n="portNtp">Time synchronisation between devices</td></tr>
+          <tr><td class="num">143 / 993</td><td>IMAP / IMAPS</td><td data-i18n="portImap">Receiving mail that stays on the server (993 is the encrypted version)</td></tr>
+          <tr><td class="num">161 / 162</td><td>SNMP</td><td data-i18n="portSnmp">Monitoring network devices (161 queries, 162 alerts)</td></tr>
+          <tr><td class="num">389 / 636</td><td>LDAP / LDAPS</td><td data-i18n="portLdap">User directory — Active Directory (636 is the encrypted version)</td></tr>
+          <tr><td class="num">443</td><td>HTTPS</td><td data-i18n="portHttps">The encrypted web</td></tr>
+          <tr><td class="num">445</td><td>SMB</td><td data-i18n="portSmb">Windows file and printer sharing</td></tr>
+          <tr><td class="num">587</td><td>SMTP submission</td><td data-i18n="portSmtpSub">Sending mail from your device</td></tr>
+          <tr><td class="num">3389</td><td>RDP</td><td data-i18n="portRdp">Controlling a Windows device remotely</td></tr>
+          <tr><td class="num">3306 / 5432</td><td>MySQL / PostgreSQL</td><td data-i18n="portDb">Databases</td></tr>
+          <tr><td class="num">8080</td><td>HTTP alternate</td><td data-i18n="portHttpAlt">Alternative or development web server</td></tr>
         </table>
-        <div class="note">💡 احفظ الأزواج معاً: 80 ← 443، و110 ← 995، و143 ← 993، و389 ← 636 — الثاني هو النسخة المشفرة من الأول.</div>
-        <div class="note">⚠️ تنبيه أمني: المنافذ 23 (Telnet) و21 (FTP) و445 (SMB) و3389 (RDP) لا تُفتح على الإنترنت أبداً — هي أكثر المنافذ استهدافاً. أغلق ما لا تستخدمه.</div>
+        <div class="note" data-i18n="portsNote1">💡 Memorise the pairs together: 80 ← 443, 110 ← 995, 143 ← 993, and 389 ← 636 — the second one is the encrypted version of the first.</div>
+        <div class="note" data-i18n="portsNote2">⚠️ Security warning: ports 23 (Telnet), 21 (FTP), 445 (SMB) and 3389 (RDP) must never be opened to the internet — they are the most targeted ports. Close anything you do not use.</div>
       </div>
 
       <!-- 9. OSI model -->
       <div class="card" id="osi">
-        <h3>🧱 نموذج OSI — الطبقات السبع</h3>
-        <p class="desc">نموذج مرجعي يقسّم اتصال الشبكات إلى 7 طبقات — من الكابل (الطبقة 1) حتى التطبيق الذي تستخدمه (الطبقة 7). عندما يتعطل شيء، اسأل نفسك: في أي طبقة المشكلة؟ كابل مفصول = الطبقة 1. عنوان IP خطأ = الطبقة 3. الموقع لا يفتح لكن الإنترنت يعمل = الطبقة 7 غالباً (أو DNS).</p>
+        <h3 data-i18n="osiTitle">🧱 The OSI Model — the Seven Layers</h3>
+        <p class="desc" data-i18n="osiDesc">A reference model that splits network communication into 7 layers — from the cable (layer 1) to the application you use (layer 7). When something breaks, ask yourself: which layer is the problem? An unplugged cable = layer 1. A wrong IP address = layer 3. A site that will not open while the internet works = layer 7, most likely (or DNS).</p>
         <table>
-          <tr><th>الطبقة</th><th>الاسم</th><th>وظيفتها بكلمة</th><th>أمثلة</th></tr>
-          <tr><td class="num">7</td><td>التطبيق</td><td>ما يطلبه البرنامج</td><td>HTTP, DNS, SMTP</td></tr>
-          <tr><td class="num">6</td><td>العرض</td><td>صيغة البيانات والتشفير</td><td>TLS, JPEG</td></tr>
-          <tr><td class="num">5</td><td>الجلسة</td><td>إدارة الحوار بين التطبيقين</td><td>بدء الجلسة وإنهاؤها</td></tr>
-          <tr><td class="num">4</td><td>النقل</td><td>التوصيل الموثوق + المنافذ</td><td>TCP, UDP</td></tr>
-          <tr><td class="num">3</td><td>الشبكة</td><td>العنونة والتوجيه</td><td>IP, Router</td></tr>
-          <tr><td class="num">2</td><td>ربط البيانات</td><td>النقل داخل الشبكة المحلية</td><td>MAC, Switch</td></tr>
-          <tr><td class="num">1</td><td>الفيزيائية</td><td>الإشارة نفسها</td><td>كابل، ألياف، RJ45</td></tr>
+          <tr><th data-i18n="osiTh1">Layer</th><th data-i18n="osiTh2">Name</th><th data-i18n="osiTh3">Its job in one word</th><th data-i18n="osiTh4">Examples</th></tr>
+          <tr><td class="num">7</td><td data-i18n="osiN7">Application</td><td data-i18n="osiF7">What the program asks for</td><td>HTTP, DNS, SMTP</td></tr>
+          <tr><td class="num">6</td><td data-i18n="osiN6">Presentation</td><td data-i18n="osiF6">Data format and encryption</td><td>TLS, JPEG</td></tr>
+          <tr><td class="num">5</td><td data-i18n="osiN5">Session</td><td data-i18n="osiF5">Managing the conversation between two applications</td><td data-i18n="osiX5">Starting and ending a session</td></tr>
+          <tr><td class="num">4</td><td data-i18n="osiN4">Transport</td><td data-i18n="osiF4">Reliable delivery + ports</td><td>TCP, UDP</td></tr>
+          <tr><td class="num">3</td><td data-i18n="osiN3">Network</td><td data-i18n="osiF3">Addressing and routing</td><td>IP, Router</td></tr>
+          <tr><td class="num">2</td><td data-i18n="osiN2">Data Link</td><td data-i18n="osiF2">Moving data inside the local network</td><td>MAC, Switch</td></tr>
+          <tr><td class="num">1</td><td data-i18n="osiN1">Physical</td><td data-i18n="osiF1">The signal itself</td><td data-i18n="osiX1">Cable, fibre, RJ45</td></tr>
         </table>
-        <div class="note">💡 طريقة الحفظ من فوق لتحت: <bdi dir="ltr"><b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing</bdi> — أول حرف من كل كلمة = أول حرف من كل طبقة.</div>
-        <div class="note">ملحوظة: OSI نموذج مرجعي للتعليم والتشخيص، وليس بروتوكولات تُثبَّت — أما نموذج TCP/IP العملي فله 4 طبقات فقط.</div>
+        <div class="note" data-i18n="osiNote1">💡 How to memorise it, top to bottom: <bdi dir="ltr"><b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing</bdi> — the first letter of each word = the first letter of each layer.</div>
+        <div class="note" data-i18n="osiNote2">Note: OSI is a reference model for learning and troubleshooting, not protocols you install — the practical TCP/IP model has only 4 layers.</div>
       </div>
 
       <!-- 10. T568A / T568B -->
       <div class="card" id="t568">
-        <h3>🔧 ألوان كابل الشبكة T568A وT568B</h3>
-        <p class="desc">معيارا توصيل أسلاك الكابل الثمانية في قابس RJ45 — من عائلة معايير TIA-568. الفرق الوحيد: زوجا البرتقالي والأخضر يتبادلان الأماكن. الأداء متطابق — المهم أن تستخدم نفس المعيار في طرفي الكابل وفي كل الموقع.</p>
+        <h3 data-i18n="t568Title">🔧 Network Cable Colours: T568A and T568B</h3>
+        <p class="desc" data-i18n="t568Desc">The two standards for wiring the cable's eight wires into an RJ45 plug — from the TIA-568 family of standards. The only difference: the orange and green pairs swap places. Performance is identical — what matters is using the same standard at both ends of the cable and everywhere on site.</p>
         <table>
-          <tr><th>الطرف</th><th>T568A</th><th>T568B</th></tr>
-          <tr><td class="num">1</td><td>أبيض/أخضر</td><td>أبيض/برتقالي</td></tr>
-          <tr><td class="num">2</td><td>أخضر</td><td>برتقالي</td></tr>
-          <tr><td class="num">3</td><td>أبيض/برتقالي</td><td>أبيض/أخضر</td></tr>
-          <tr><td class="num">4</td><td>أزرق</td><td>أزرق</td></tr>
-          <tr><td class="num">5</td><td>أبيض/أزرق</td><td>أبيض/أزرق</td></tr>
-          <tr><td class="num">6</td><td>برتقالي</td><td>أخضر</td></tr>
-          <tr><td class="num">7</td><td>أبيض/بني</td><td>أبيض/بني</td></tr>
-          <tr><td class="num">8</td><td>بني</td><td>بني</td></tr>
+          <tr><th data-i18n="t568Th1">Pin</th><th>T568A</th><th>T568B</th></tr>
+          <tr><td class="num">1</td><td data-i18n="colWG">White/Green</td><td data-i18n="colWO">White/Orange</td></tr>
+          <tr><td class="num">2</td><td data-i18n="colG">Green</td><td data-i18n="colO">Orange</td></tr>
+          <tr><td class="num">3</td><td data-i18n="colWO">White/Orange</td><td data-i18n="colWG">White/Green</td></tr>
+          <tr><td class="num">4</td><td data-i18n="colB">Blue</td><td data-i18n="colB">Blue</td></tr>
+          <tr><td class="num">5</td><td data-i18n="colWB">White/Blue</td><td data-i18n="colWB">White/Blue</td></tr>
+          <tr><td class="num">6</td><td data-i18n="colO">Orange</td><td data-i18n="colG">Green</td></tr>
+          <tr><td class="num">7</td><td data-i18n="colWBr">White/Brown</td><td data-i18n="colWBr">White/Brown</td></tr>
+          <tr><td class="num">8</td><td data-i18n="colBr">Brown</td><td data-i18n="colBr">Brown</td></tr>
         </table>
-        <div class="note">
-          <b>كابل عادي (Straight-through):</b> نفس المعيار في الطرفين — كمبيوتر ← سويتش. وهو الغالب في كل التوصيلات.<br>
-          <b>كابل معكوس (Crossover):</b> ‏T568A في طرف وT568B في الطرف الآخر — كان يربط جهازين متماثلين مباشرة قبل انتشار Auto-MDIX.<br>
-          أمسك القابس والملامسات أمامك والمشبك للخلف، والطرف 1 على اليسار.<br>
-          سرعات 10 و100 ميجا تستخدم الأطراف 1 و2 و3 و6 فقط؛ والجيجابت وأسرع تستخدم الأزواج الأربعة كلها.
-        </div>
+        <div class="note" data-i18n="t568Note"><b>Straight-through cable:</b> the same standard at both ends — computer ← switch. This is the case for almost every connection.<br><b>Crossover cable:</b> T568A at one end and T568B at the other — it used to connect two identical devices directly, before Auto-MDIX became common.<br>Hold the plug with the contacts facing you and the clip at the back, pin 1 on the left.<br>10 and 100 Mbps speeds use pins 1, 2, 3 and 6 only; Gigabit and faster use all four pairs.</div>
       </div>
 
       <!-- 11. Binary / hex / decimal -->
       <div class="card" id="binary">
-        <h3>🔢 ثنائي وست عشري وعشري — مرجع سريع</h3>
-        <p class="desc">كل خانة ثنائية (بت) قيمتها ضعف التي قبلها: 1، 2، 4، 8. والست عشري يختصر كل 4 بتات في رمز واحد (A=10، B=11، C=12، D=13، E=14، F=15).</p>
+        <h3 data-i18n="binTitle">🔢 Binary, Hexadecimal and Decimal — Quick Reference</h3>
+        <p class="desc" data-i18n="binDesc">Each binary digit (bit) is worth double the one before it: 1, 2, 4, 8. And hexadecimal shortens each group of 4 bits into a single symbol (A=10, B=11, C=12, D=13, E=14, F=15).</p>
         <table>
-          <tr><th>عشري</th><th class="num">ثنائي</th><th class="num">ست عشري</th></tr>
+          <tr><th data-i18n="binTh1">Decimal</th><th class="num" data-i18n="binTh2">Binary</th><th class="num" data-i18n="binTh3">Hexadecimal</th></tr>
           <tr><td class="num">0</td><td class="num">0000</td><td class="num">0</td></tr>
           <tr><td class="num">1</td><td class="num">0001</td><td class="num">1</td></tr>
           <tr><td class="num">2</td><td class="num">0010</td><td class="num">2</td></tr>
@@ -501,30 +515,30 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
           <tr><td class="num">14</td><td class="num">1110</td><td class="num">E</td></tr>
           <tr><td class="num">15</td><td class="num">1111</td><td class="num">F</td></tr>
         </table>
-        <div class="note"><b>قوى العدد 2 — احفظها، فهي أساس Subnetting:</b> ‏2^1=2، ‏2^2=4، ‏2^3=8، ‏2^4=16، ‏2^5=32، ‏2^6=64، ‏2^7=128، ‏2^8=256، ‏2^9=512، ‏2^10=1,024، ‏2^11=2,048، ‏2^12=4,096، ‏2^16=65,536.</div>
+        <div class="note" data-i18n="binNote"><b>Powers of 2 — memorise them, they are the basis of subnetting:</b> 2^1=2, 2^2=4, 2^3=8, 2^4=16, 2^5=32, 2^6=64, 2^7=128, 2^8=256, 2^9=512, 2^10=1,024, 2^11=2,048, 2^12=4,096, 2^16=65,536.</div>
       </div>
 
       <!-- 12. Private IP ranges -->
       <div class="card" id="private-ip">
-        <h3>🏠 عناوين IP الخاصة (RFC 1918) — لا تظهر على الإنترنت</h3>
-        <p class="desc">هذه العناوين للشبكات الداخلية فقط، وNAT هو الذي يتيح لها الوصول للإنترنت.</p>
+        <h3 data-i18n="privTitle">🏠 Private IP Addresses (RFC 1918) — They Never Appear on the Internet</h3>
+        <p class="desc" data-i18n="privDesc">These addresses are for internal networks only, and NAT is what lets them reach the internet.</p>
         <table>
-          <tr><th>النطاق</th><th class="num">من</th><th class="num">إلى</th></tr>
+          <tr><th data-i18n="privTh1">Range</th><th class="num" data-i18n="privTh2">From</th><th class="num" data-i18n="privTh3">To</th></tr>
           <tr><td class="num">10.0.0.0/8</td><td class="num">10.0.0.0</td><td class="num">10.255.255.255</td></tr>
           <tr><td class="num">172.16.0.0/12</td><td class="num">172.16.0.0</td><td class="num">172.31.255.255</td></tr>
           <tr><td class="num">192.168.0.0/16</td><td class="num">192.168.0.0</td><td class="num">192.168.255.255</td></tr>
         </table>
-        <div class="note">وإذا رأيت جهاز ويندوز بعنوان يبدأ بـ ‏169.254 فهذا يعني أنه لم يصله رد من خادم DHCP (عنوان ذاتي APIPA) — افحص DHCP والكابل أولاً.</div>
+        <div class="note" data-i18n="privNote">And if you see a Windows device with an address starting with 169.254, it means it got no reply from a DHCP server (a self-assigned APIPA address) — check DHCP and the cable first.</div>
       </div>
 
       <!-- 7. NetTools link -->
       <div class="card" id="nettools">
-        <h3>🌐 الأدوات الكاملة في NetTools</h3>
-        <p class="desc">بنك أسئلة CCNA، محاكي امتحان، معامل الشبكات، وحاسبات أكثر — كلها في تطبيق NetTools.</p>
-        <p style="margin-top:12px"><a class="btn gold" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html">افتح NetTools ←</a></p>
-        <p style="margin-top:12px"><a href="https://amrmahdey3-dotcom.github.io/apps/">كل تطبيقات Amr Mahdey ←</a></p>
-        <p style="margin-top:8px"><a href="https://amrmahdey3-dotcom.github.io/ccna-learn/">موقع تعلّم CCNA بالعربي ←</a></p>
-        <p style="margin-top:8px"><a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية ←</a></p>
+        <h3 data-i18n="ntTitle">🌐 The Full Tools in NetTools</h3>
+        <p class="desc" data-i18n="ntDesc">CCNA question bank, exam simulator, networking labs, and more calculators — all in the NetTools app.</p>
+        <p style="margin-top:12px"><a class="btn gold" href="https://amrmahdey3-dotcom.github.io/apps/nettools.html" data-i18n="ntOpen">Open NetTools →</a></p>
+        <p style="margin-top:12px"><a href="https://amrmahdey3-dotcom.github.io/apps/" data-i18n="ntApps">All of Amr Mahdey's apps →</a></p>
+        <p style="margin-top:8px"><a href="https://amrmahdey3-dotcom.github.io/ccna-learn/" data-i18n="ntCCNA">CCNA learning site →</a></p>
+        <p style="margin-top:8px"><a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/" data-i18n="ntCV">CV Builder →</a></p>
       </div>
 
     </div>
@@ -535,7 +549,7 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 <!-- Shared footer. -->
 
 <!-- Statistics (Amr Stats — anonymous visit counter). -->
-<section class="amr-stats-section" aria-label="الإحصائيات">
+<section class="amr-stats-section" aria-label="Statistics">
   <div class="wrap">
     <div data-amr-stats="freetools"></div>
   </div>
@@ -544,15 +558,15 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 <footer class="amui-xfoot">
   <div class="amui-xfoot-inner">
     <div class="amui-xfoot-links">
-      <a href="https://amrmahdey3-dotcom.github.io/apps/">بوابة التطبيقات</a>
-      <a href="https://amrmahdey3-dotcom.github.io/ccna-learn/">تعلم CCNA</a>
-      <a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية</a>
-      <a href="https://amrmahdey3-dotcom.github.io/job-search/">البحث عن شغل</a>
-      <a href="https://amrmahdey3-dotcom.github.io/hr-personnel/">شؤون الموظفين</a>
-      <a href="https://amrmahdey3-dotcom.github.io/free-tools/">أدوات مجانية</a>
-      <a href="https://amrmahdey3-dotcom.github.io/personal-portfolio/">الملف الشخصي</a>
-      <a href="https://amrmahdey3-dotcom.github.io/apps-store/">متجر التطبيقات</a>
-      <a href="https://amrmahdey3-dotcom.github.io/English-Learn/">تعلم الإنجليزية</a>
+      <a href="https://amrmahdey3-dotcom.github.io/apps/" data-i18n="footApps">Apps portal</a>
+      <a href="https://amrmahdey3-dotcom.github.io/ccna-learn/" data-i18n="xnavCCNA">Learn CCNA</a>
+      <a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/" data-i18n="xnavCV">CV Builder</a>
+      <a href="https://amrmahdey3-dotcom.github.io/job-search/" data-i18n="xnavJob">Job Search</a>
+      <a href="https://amrmahdey3-dotcom.github.io/hr-personnel/" data-i18n="xnavHR">Personnel Affairs</a>
+      <a href="https://amrmahdey3-dotcom.github.io/free-tools/" data-i18n="xnavFree">Free Tools</a>
+      <a href="https://amrmahdey3-dotcom.github.io/personal-portfolio/" data-i18n="xnavPortfolio">Portfolio</a>
+      <a href="https://amrmahdey3-dotcom.github.io/apps-store/" data-i18n="xnavStore">Apps Store</a>
+      <a href="https://amrmahdey3-dotcom.github.io/English-Learn/" data-i18n="xnavEnglish">Learn English</a>
       <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a>
       <a href="https://github.com/amrmahdey3-dotcom">GitHub</a>
     </div>
@@ -562,6 +576,92 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 
 <script src="data/subnet-v1.js"></script>
 <script src="data/eos-v1.js"></script>
+
+<script>
+/* LANG-FIX 2026-11-30: English default + 7-language dropdown (portal pattern, ~/workspace/apps/index.html lines 47-60, 519, 1632-1740).
+   DICT: UI chrome in all 7 languages; long-form content EN+AR only — FR/IT/ES/DE/TR fall back to EN via t(). Shared key "amr-lang-v1". */
+var LANGS=["ar","en","fr","it","es","de","tr"];
+var LANG_NAMES={ar:"\u0627\u0644\u0639\u0631\u0628\u064a\u0629",en:"English",fr:"Fran\u00e7ais",it:"Italiano",es:"Espa\u00f1ol",de:"Deutsch",tr:"T\u00fcrk\u00e7e"};
+var DICT={"ar": {"pageTitle": "أدوات مجانية — Free Tools | Amr Mahdey", "metaDesc": "أدوات مجانية بلعربب: حاسبة Subnetting، سلّم المرتبات، حاسبة مكافأة نهاية الخدمة، محوّلات وحدات، مولّد كلمات مرور، وجدول IP / CIDR. تعمل من المتصفح، من غير تسجيل.", "brand": "أدوات مجانية <span>Free Tools</span>", "navSubnet": "Subnetting", "navSalary": "المرتبات", "navEos": "نهاية الخدمة", "navConvert": "المحوّلات", "navPassword": "كلمة المرور", "navCidr": "جدول CIDR", "themeToDark": "🌙 ليلي", "themeToLight": "☀️ نهاري", "xnavLabel": "مواقع عمرو مهدي", "xnavBrand": "عمرو مهدي <span>• تطبيقات</span>", "xnavCCNA": "تعلم CCNA", "xnavCV": "باني السيرة الذاتية", "xnavJob": "البحث عن شغل", "xnavHR": "شؤون الموظفين", "xnavFree": "أدوات مجانية", "xnavPortfolio": "الملف الشخصي", "xnavStore": "متجر التطبيقات", "xnavEnglish": "تعلم الإنجليزية", "heroTitle": "أدوات مجانية <span>بالعربب</span> — من غير تسجيل", "heroLead": "حاسبة Subnetting، سلّم المرتبات، حاسبة مكافأة نهاية الخدمة، محوّلات وحدات، مولّد كلمات مرور، وجدول CIDR — كل الحسابات تتم على جهازك، من غير سيرفر ومن غير فلوس.", "ctaNet": "الأدوات الكاملة في NetTools ←", "ctaApps": "كل التطبيقات", "stat1": "أدوات تعمل مباشرة في المتصفح", "stat2": "جنيه — مجاني بالكامل", "stat3": "حساب أو تسجيل مطلوب", "stat4": "يعمل على الموبايل والكمبيوتر", "subTitle": "🧮 حاسبة Subnetting", "subDesc": "اكتب عنوان IP والـ CIDR، واحصل على الشبكة والبث وعدد الأجهزة.", "subIpLabel": "عنوان IP", "subCidrLabel": "الـ CIDR (/mask)", "calcBtn": "احسب", "subNote": "القاعدة: عدد الأجهزة = 2^(32 − mask) − 2. مثال: /26 = 64 عنواناً ناقص 2 = <b>62 جهازاً</b>.", "salTitle": "💼 سلّم المرتبات — دعم فني", "salDesc": "اختر الدولة وسنوات الخبرة، وشوف النطاق المتوقع. أرقام موثقة، الحد الأدنى أولاً.", "salCountryLabel": "الدولة", "salExpLabel": "سنوات الخبرة", "cEG": "مصر (Egypt)", "cSA": "السعودية (Saudi Arabia)", "cKW": "الكويت (Kuwait)", "cBH": "البحرين (Bahrain)", "cQA": "قطر (Qatar)", "cFR": "مصر — حساب فرنسي (B2 فرنسية + B1 إنجليزية)", "salExp0": "0 — بداية", "salExp1": "1 سنة", "salExp2": "سنتان أو أكثر", "salBtn": "اعرض النطاق", "salNote": "مصر: يبدأ من <b>5,000 أو 7,000 أو 8,500 جنيه</b> حسب الشركة، و<b>8,500 جنيه</b> هو الحد الأدنى القانوني للقطاع الخاص من <b>1 يناير 2027</b>، ويصعد إلى <b>15,000</b> وأحياناً <b>20,000</b> بعد سنة أو سنتين خبرة. أرقام الخليج استرشادية وليست نطاقات مسحية — راجع الإعلان وتكلفة المعيشة قبل القبول.", "eosTitle": "🏁 حاسبة مكافأة نهاية الخدمة (EOS)", "eosDesc": "تقدير استرشادي لمكافأة نهاية الخدمة حسب الأجر الشهري وسنوات الخدمة.", "eosWageLabel": "الأجر الشهري", "eosYearsLabel": "سنوات الخدمة", "eosBtn": "احسب التقدير", "eosNote": "⚠️ <b>تقدير استرشادي فقط</b> — نصف شهر عن كل سنة من أول 5 سنوات، وشهر كامل عن كل سنة بعدها. النتيجة النهائية تعتمد على عقدك ونظام جهة العمل وقانون العمل المطبق — راجع إدارة الموارد البشرية قبل اتخاذ أي قرار.", "convTitle": "🔄 المحوّلات", "convDesc": "وحدات التخزين، وسرعة الشبكة، ودرجة الحرارة — كلها في مكان واحد.", "convStorageH": "وحدات التخزين (أساس 1024)", "convValueLabel": "القيمة", "convUnitLabel": "الوحدة", "convBtn": "حوّل", "convSpeedH": "سرعة الشبكة: Mbps ↔ MB/s", "convSpeedNote": "القاعدة: 1 بايت = 8 بت، فـ MB/s = Mbps ÷ 8.", "convTempH": "درجة الحرارة: Celsius ↔ Fahrenheit", "pwTitle": "🔑 مولّد كلمات المرور", "pwDesc": "كلمة مرور عشوائية قوية — تُولَّد على جهازك فقط، ولا تُرسل لأي مكان.", "pwLenPre": "الطول:", "pwLenPost": "حرفاً", "pwLetters": "حروف (A–Z ، a–z)", "pwNumbers": "أرقام (0–9)", "pwSymbols": "رموز (!@#$%…)", "pwGenBtn": "ولّد كلمة مرور", "pwCopyBtn": "📋 نسخ", "pwPlaceholder": "اضغط زر \"ولّد كلمة مرور\"", "pwTip": "نصيحة: استخدم كلمة مرور مختلفة لكل حساب، واحفظها في مدير كلمات مرور، ولا تشاركها مع أحد.", "cidrTitle": "📋 جدول IP / CIDR السريع", "cidrDesc": "أشهر البادئات — من /16 للشبكات الكبيرة إلى /32 لعنوان مضيف واحد — القناع وعدد الأجهزة القابلة للاستخدام.", "cidrTh1": "البادئة", "cidrTh2": "القناع", "cidrTh3": "إجمالي العناوين", "cidrTh4": "أجهزة متاحة", "cidr31": "2 (حالة خاصة RFC 3021 — بلا عنوان شبكة أو بث)", "cidr32": "1 (عنوان مضيف واحد)", "cidrNote": "القاعدة: الأجهزة = 2^(32 − mask) − 2 (بنطرح عنوان الشبكة وعنوان البث).", "portsTitle": "🔌 جدول المنافذ الشائعة — احفظها، ستقابلك في كل عطل", "portsDesc": "المنفذ رقم يعرّف الخدمة: عندما يتصل جهازك بموقع ويب، فهو يتصل بالمنفذ 443. المنافذ 0–1023 منافذ نظام معروفة، و1024–49151 منافذ مسجلة، و49152–65535 منافذ ديناميكية لا يخصصها IANA لأي خدمة. المصدر: سجل IANA الرسمي للمنافذ.", "portsTh1": "المنفذ", "portsTh2": "الخدمة", "portsTh3": "تستخدم في", "portFtp": "نقل الملفات (20 للبيانات، 21 للأوامر) — بلا تشفير", "portSsh": "دخول بعيد مشفّر + نقل ملفات آمن", "portTelnet": "دخول بعيد قديم بلا تشفير — لا تستخدمه، استخدم SSH", "portSmtp": "البريد بين الخوادم", "portDns": "تحويل أسماء المواقع إلى عناوين IP", "portDhcp": "توزيع عناوين IP (67 الخادم، 68 العميل)", "portTftp": "نقل ملفات بسيط لصور الأجهزة", "portHttp": "الويب بلا تشفير", "portPop3": "استقبال البريد (995 النسخة المشفرة)", "portNtp": "ضبط الوقت بين الأجهزة", "portImap": "استقبال بريد يبقى على الخادم (993 النسخة المشفرة)", "portSnmp": "مراقبة أجهزة الشبكة (161 استعلام، 162 تنبيه)", "portLdap": "دليل المستخدمين — Active Directory (636 النسخة المشفرة)", "portHttps": "الويب المشفّر", "portSmb": "مشاركة ملفات وطابعات ويندوز", "portSmtpSub": "إرسال البريد من جهازك", "portRdp": "التحكم في جهاز ويندوز عن بُعد", "portDb": "قواعد البيانات", "portHttpAlt": "خادم ويب بديل أو تطوير", "portsNote1": "💡 احفظ الأزواج معاً: 80 ← 443، و110 ← 995، و143 ← 993، و389 ← 636 — الثاني هو النسخة المشفرة من الأول.", "portsNote2": "⚠️ تنبيه أمني: المنافذ 23 (Telnet) و21 (FTP) و445 (SMB) و3389 (RDP) لا تُفتح على الإنترنت أبداً — هي أكثر المنافذ استهدافاً. أغلق ما لا تستخدمه.", "osiTitle": "🧱 نموذج OSI — الطبقات السبع", "osiDesc": "نموذج مرجعي يقسّم اتصال الشبكات إلى 7 طبقات — من الكابل (الطبقة 1) حتى التطبيق الذي تستخدمه (الطبقة 7). عندما يتعطل شيء، اسأل نفسك: في أي طبقة المشكلة؟ كابل مفصول = الطبقة 1. عنوان IP خطأ = الطبقة 3. الموقع لا يفتح لكن الإنترنت يعمل = الطبقة 7 غالباً (أو DNS).", "osiTh1": "الطبقة", "osiTh2": "الاسم", "osiTh3": "وظيفتها بكلمة", "osiTh4": "أمثلة", "osiN7": "التطبيق", "osiF7": "ما يطلبه البرنامج", "osiN6": "العرض", "osiF6": "صيغة البيانات والتشفير", "osiN5": "الجلسة", "osiF5": "إدارة الحوار بين التطبيقين", "osiX5": "بدء الجلسة وإنهاؤها", "osiN4": "النقل", "osiF4": "التوصيل الموثوق + المنافذ", "osiN3": "الشبكة", "osiF3": "العنونة والتوجيه", "osiN2": "ربط البيانات", "osiF2": "النقل داخل الشبكة المحلية", "osiN1": "الفيزيائية", "osiF1": "الإشارة نفسها", "osiX1": "كابل، ألياف، RJ45", "osiNote1": "💡 طريقة الحفظ من فوق لتحت: <bdi dir=\"ltr\"><b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing</bdi> — أول حرف من كل كلمة = أول حرف من كل طبقة.", "osiNote2": "ملحوظة: OSI نموذج مرجعي للتعليم والتشخيص، وليس بروتوكولات تُثبَّت — أما نموذج TCP/IP العملي فله 4 طبقات فقط.", "t568Title": "🔧 ألوان كابل الشبكة T568A وT568B", "t568Desc": "معيارا توصيل أسلاك الكابل الثمانية في قابس RJ45 — من عائلة معايير TIA-568. الفرق الوحيد: زوجا البرتقالي والأخضر يتبادلان الأماكن. الأداء متطابق — المهم أن تستخدم نفس المعيار في طرفي الكابل وفي كل الموقع.", "t568Th1": "الطرف", "colWG": "أبيض/أخضر", "colG": "أخضر", "colWO": "أبيض/برتقالي", "colB": "أزرق", "colWB": "أبيض/أزرق", "colO": "برتقالي", "colWBr": "أبيض/بني", "colBr": "بني", "t568Note": "<b>كابل عادي (Straight-through):</b> نفس المعيار في الطرفين — كمبيوتر ← سويتش. وهو الغالب في كل التوصيلات.<br><b>كابل معكوس (Crossover):</b> T568A في طرف وT568B في الطرف الآخر — كان يربط جهازين متماثلين مباشرة قبل انتشار Auto-MDIX.<br>أمسك القابس والملامسات أمامك والمشبك للخلف، والطرف 1 على اليسار.<br>سرعات 10 و100 ميجا تستخدم الأطراف 1 و2 و3 و6 فقط؛ والجيجابت وأسرع تستخدم الأزواج الأربعة كلها.", "binTitle": "🔢 ثنائي وست عشري وعشري — مرجع سريع", "binDesc": "كل خانة ثنائية (بت) قيمتها ضعف التي قبلها: 1، 2، 4، 8. والست عشري يختصر كل 4 بتات في رمز واحد (A=10، B=11، C=12، D=13، E=14، F=15).", "binTh1": "عشري", "binTh2": "ثنائي", "binTh3": "ست عشري", "binNote": "<b>قوى العدد 2 — احفظها، فهي أساس Subnetting:</b> 2^1=2، 2^2=4، 2^3=8، 2^4=16، 2^5=32، 2^6=64، 2^7=128، 2^8=256، 2^9=512، 2^10=1,024، 2^11=2,048، 2^12=4,096، 2^16=65,536.", "privTitle": "🏠 عناوين IP الخاصة (RFC 1918) — لا تظهر على الإنترنت", "privDesc": "هذه العناوين للشبكات الداخلية فقط، وNAT هو الذي يتيح لها الوصول للإنترنت.", "privTh1": "النطاق", "privTh2": "من", "privTh3": "إلى", "privNote": "وإذا رأيت جهاز ويندوز بعنوان يبدأ بـ 169.254 فهذا يعني أنه لم يصله رد من خادم DHCP (عنوان ذاتي APIPA) — افحص DHCP والكابل أولاً.", "ntTitle": "🌐 الأدوات الكاملة في NetTools", "ntDesc": "بنك أسئلة CCNA، محاكي امتحان، معامل الشبكات، وحاسبات أكثر — كلها في تطبيق NetTools.", "ntOpen": "افتح NetTools ←", "ntApps": "كل تطبيقات Amr Mahdey ←", "ntCCNA": "موقع تعلّم CCNA بالعربب ←", "ntCV": "باني السيرة الذاتية ←", "statsLabel": "الإحصائيات", "salCurrency": "جنيه", "salFrUpTo": "حتى", "salCurrencyNet": "جنيه صافي", "salFrNote": "علاوة لغة، وليست مرتب دعم فني عادي. يشترط فرنسية B2 + إنجليزية B1.", "gulfSA": "ريال سعودي (SAR)", "gulfQA": "ريال قطري (QAR)", "gulfKW": "دينار كويتي (KWD)", "gulfBH": "دينار بحريني (BHD)", "gulfNoteSA": "إعلان الرياض نوفمبر 2026، خبرة سنة فأكثر — رقم استرشادي، وليس نطاق مسح.", "gulfNoteQA": "إعلان الدوحة؛ متوسط Indeed ~4,214 — رقم استرشادي، وليس نطاق مسح.", "gulfNoteKW": "ثقة منخفضة — أدلة عامة لحديثي التخرج فقط، رقم استرشادي.", "gulfNoteBH": "ثقة منخفضة — أدلة عامة لحديثي التخرج فقط، رقم استرشادي.", "salGulfDefault": "رقم استرشادي — وليس نطاق مسح.", "salEg0a": "بداية — حسب الشركة. ", "salEg0b": " جنيه هو الحد الأدنى القانوني للقطاع الخاص من 1 يناير 2027.", "salEg1a": "مع سنة خبرة — يصعد تدريجياً نحو ", "salEg1b": " جنيه.", "salEg2a": "بعد سنة أو سنتين خبرة — ", "salEg2b": " جنيه، وأحياناً ", "salEg2c": " جنيه.", "salLoading": "جارٍ تحميل بيانات سلم المرتبات…", "salNoData": "لا توجد بيانات لهذه الدولة.", "salRangeLabel": "النطاق المتوقع", "salLoadErr": "تعذّر تحميل بيانات سلم المرتبات — أعد تحميل الصفحة.", "errIp": "عنوان IP غير صحيح — اكتب 4 أرقام بين 0 و 255 مفصولة بنقاط، مثال: 192.168.1.10", "errCidr": "الـ CIDR لازم يكون رقماً بين 0 و 32.", "subNote32": "/32 عنوان مضيف واحد فقط.", "subNote31": "/31 حالة خاصة (RFC 3021): العنوانان قابلان للاستخدام.", "subMask": "قناع الشبكة (Mask)", "subNetwork": "عنوان الشبكة (Network)", "subBroadcast": "عنوان البث (Broadcast)", "subTotal": "إجمالي العناوين", "subHosts": "الأجهزة القابلة للاستخدام", "subFirst": "أول جهاز", "subLast": "آخر جهاز", "subClass": "الفئة (Class)", "subType": "نوع العنوان", "eosErr": "اكتب أجراً شهرياً وسنوات خدمة صحيحة (أرقام 0 أو أكثر).", "eosFirst": "أشهر مستحقة (أول 5 سنوات × 0.5)", "eosRest": "أشهر مستحقة (بعد 5 سنوات × 1)", "eosEst": "التقدير الاسترشادي", "eosEstNote": "تقدير استرشافي فقط — وليس مبلغاً نهائياً.", "convErr": "اكتب قيمة صحيحة (0 أو أكثر).", "tempErr": "اكتب قيمة صحيحة.", "pwNeedType": "اختر نوعاً واحداً على الأقل (حروف / أرقام / رموز).", "pwGenFirst": "ولّد كلمة مرور أولاً.", "pwCopied": "✅ تم النسخ.", "pwCopyFail": "تعذر النسخ التلقائي — حدّد كلمة المرور وانسخها يدوياً.", "footApps": "بوابة التطبيقات"}, "en": {"pageTitle": "Free Tools | Amr Mahdey", "metaDesc": "Free tools: Subnetting calculator, salary ladder, end-of-service calculator, unit converters, password generator, and IP / CIDR table. Runs in the browser, no sign-up.", "brand": "Free Tools <span>Amr Mahdey</span>", "navSubnet": "Subnetting", "navSalary": "Salary ladder", "navEos": "End of service", "navConvert": "Converters", "navPassword": "Password", "navCidr": "CIDR table", "themeToDark": "🌙 Dark mode", "themeToLight": "☀️ Light mode", "xnavLabel": "Amr Mahdey's sites", "xnavBrand": "Amr Mahdey <span>• Apps</span>", "xnavCCNA": "Learn CCNA", "xnavCV": "CV Builder", "xnavJob": "Job Search", "xnavHR": "Personnel Affairs", "xnavFree": "Free Tools", "xnavPortfolio": "Portfolio", "xnavStore": "Apps Store", "xnavEnglish": "Learn English", "heroTitle": "Free Tools <span>— no sign-up</span>", "heroLead": "Subnetting calculator, salary ladder, end-of-service calculator, unit converters, password generator, and CIDR table — every calculation happens on your device, with no server and no cost.", "ctaNet": "Full tools in NetTools →", "ctaApps": "All apps", "stat1": "tools that run right in the browser", "stat2": "EGP — completely free", "stat3": "account or sign-up required", "stat4": "works on mobile and computer", "subTitle": "🧮 Subnetting Calculator", "subDesc": "Enter an IP address and CIDR, and get the network, broadcast, and host count.", "subIpLabel": "IP address", "subCidrLabel": "CIDR (/mask)", "calcBtn": "Calculate", "subNote": "Rule: hosts = 2^(32 − mask) − 2. Example: /26 = 64 addresses minus 2 = <b>62 hosts</b>.", "salTitle": "💼 Salary Ladder — IT Support", "salDesc": "Choose the country and years of experience to see the expected range. Verified figures, minimum first.", "salCountryLabel": "Country", "salExpLabel": "Years of experience", "cEG": "Egypt", "cSA": "Saudi Arabia", "cKW": "Kuwait", "cBH": "Bahrain", "cQA": "Qatar", "cFR": "Egypt — French account (B2 French + B1 English)", "salExp0": "0 — starting out", "salExp1": "1 year", "salExp2": "2 years or more", "salBtn": "Show the range", "salNote": "Egypt: starts at <b>EGP 5,000, 7,000 or 8,500</b> depending on the company, and <b>EGP 8,500</b> is the legal private-sector minimum from <b>1 January 2027</b>, rising to <b>15,000</b> and sometimes <b>20,000</b> after one or two years of experience. Gulf figures are indicative, not survey ranges — check the job ad and the cost of living before accepting.", "eosTitle": "🏁 End-of-Service (EOS) Calculator", "eosDesc": "An indicative estimate of the end-of-service benefit, based on monthly wage and years of service.", "eosWageLabel": "Monthly wage", "eosYearsLabel": "Years of service", "eosBtn": "Calculate the estimate", "eosNote": "⚠️ <b>Indicative estimate only</b> — half a month for each year of the first 5 years, and a full month for each year after that. The final amount depends on your contract, your employer's system, and the labour law that applies — check with HR before making any decision.", "convTitle": "🔄 Converters", "convDesc": "Storage units, network speed, and temperature — all in one place.", "convStorageH": "Storage units (base 1024)", "convValueLabel": "Value", "convUnitLabel": "Unit", "convBtn": "Convert", "convSpeedH": "Network speed: Mbps ↔ MB/s", "convSpeedNote": "Rule: 1 byte = 8 bits, so MB/s = Mbps ÷ 8.", "convTempH": "Temperature: Celsius ↔ Fahrenheit", "pwTitle": "🔑 Password Generator", "pwDesc": "A strong random password — generated on your device only, and never sent anywhere.", "pwLenPre": "Length:", "pwLenPost": "characters", "pwLetters": "Letters (A–Z, a–z)", "pwNumbers": "Numbers (0–9)", "pwSymbols": "Symbols (!@#$%…)", "pwGenBtn": "Generate a password", "pwCopyBtn": "📋 Copy", "pwPlaceholder": "Press \"Generate a password\"", "pwTip": "Tip: use a different password for every account, keep them in a password manager, and never share them with anyone.", "cidrTitle": "📋 Quick IP / CIDR Table", "cidrDesc": "The most common prefixes — from /16 for large networks to /32 for a single host address — with the mask and the number of usable hosts.", "cidrTh1": "Prefix", "cidrTh2": "Mask", "cidrTh3": "Total addresses", "cidrTh4": "Usable hosts", "cidr31": "2 (special case RFC 3021 — no network or broadcast address)", "cidr32": "1 (a single host address)", "cidrNote": "Rule: hosts = 2^(32 − mask) − 2 (subtract the network address and the broadcast address).", "portsTitle": "🔌 Common Ports Table — memorise them, you will meet them in every fault", "portsDesc": "A port number identifies the service: when your device connects to a website, it connects to port 443. Ports 0–1023 are well-known system ports, 1024–49151 are registered ports, and 49152–65535 are dynamic ports that IANA assigns to no service. Source: the official IANA port registry.", "portsTh1": "Port", "portsTh2": "Service", "portsTh3": "Used for", "portFtp": "File transfer (20 for data, 21 for commands) — unencrypted", "portSsh": "Encrypted remote access + secure file transfer", "portTelnet": "Old remote access with no encryption — do not use it, use SSH", "portSmtp": "Mail between servers", "portDns": "Translating website names into IP addresses", "portDhcp": "Handing out IP addresses (67 server, 68 client)", "portTftp": "Simple file transfer for device images", "portHttp": "The web, unencrypted", "portPop3": "Receiving mail (995 is the encrypted version)", "portNtp": "Time synchronisation between devices", "portImap": "Receiving mail that stays on the server (993 is the encrypted version)", "portSnmp": "Monitoring network devices (161 queries, 162 alerts)", "portLdap": "User directory — Active Directory (636 is the encrypted version)", "portHttps": "The encrypted web", "portSmb": "Windows file and printer sharing", "portSmtpSub": "Sending mail from your device", "portRdp": "Controlling a Windows device remotely", "portDb": "Databases", "portHttpAlt": "Alternative or development web server", "portsNote1": "💡 Memorise the pairs together: 80 ← 443, 110 ← 995, 143 ← 993, and 389 ← 636 — the second one is the encrypted version of the first.", "portsNote2": "⚠️ Security warning: ports 23 (Telnet), 21 (FTP), 445 (SMB) and 3389 (RDP) must never be opened to the internet — they are the most targeted ports. Close anything you do not use.", "osiTitle": "🧱 The OSI Model — the Seven Layers", "osiDesc": "A reference model that splits network communication into 7 layers — from the cable (layer 1) to the application you use (layer 7). When something breaks, ask yourself: which layer is the problem? An unplugged cable = layer 1. A wrong IP address = layer 3. A site that will not open while the internet works = layer 7, most likely (or DNS).", "osiTh1": "Layer", "osiTh2": "Name", "osiTh3": "Its job in one word", "osiTh4": "Examples", "osiN7": "Application", "osiF7": "What the program asks for", "osiN6": "Presentation", "osiF6": "Data format and encryption", "osiN5": "Session", "osiF5": "Managing the conversation between two applications", "osiX5": "Starting and ending a session", "osiN4": "Transport", "osiF4": "Reliable delivery + ports", "osiN3": "Network", "osiF3": "Addressing and routing", "osiN2": "Data Link", "osiF2": "Moving data inside the local network", "osiN1": "Physical", "osiF1": "The signal itself", "osiX1": "Cable, fibre, RJ45", "osiNote1": "💡 How to memorise it, top to bottom: <bdi dir=\"ltr\"><b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing</bdi> — the first letter of each word = the first letter of each layer.", "osiNote2": "Note: OSI is a reference model for learning and troubleshooting, not protocols you install — the practical TCP/IP model has only 4 layers.", "t568Title": "🔧 Network Cable Colours: T568A and T568B", "t568Desc": "The two standards for wiring the cable's eight wires into an RJ45 plug — from the TIA-568 family of standards. The only difference: the orange and green pairs swap places. Performance is identical — what matters is using the same standard at both ends of the cable and everywhere on site.", "t568Th1": "Pin", "colWG": "White/Green", "colG": "Green", "colWO": "White/Orange", "colB": "Blue", "colWB": "White/Blue", "colO": "Orange", "colWBr": "White/Brown", "colBr": "Brown", "t568Note": "<b>Straight-through cable:</b> the same standard at both ends — computer ← switch. This is the case for almost every connection.<br><b>Crossover cable:</b> T568A at one end and T568B at the other — it used to connect two identical devices directly, before Auto-MDIX became common.<br>Hold the plug with the contacts facing you and the clip at the back, pin 1 on the left.<br>10 and 100 Mbps speeds use pins 1, 2, 3 and 6 only; Gigabit and faster use all four pairs.", "binTitle": "🔢 Binary, Hexadecimal and Decimal — Quick Reference", "binDesc": "Each binary digit (bit) is worth double the one before it: 1, 2, 4, 8. And hexadecimal shortens each group of 4 bits into a single symbol (A=10, B=11, C=12, D=13, E=14, F=15).", "binTh1": "Decimal", "binTh2": "Binary", "binTh3": "Hexadecimal", "binNote": "<b>Powers of 2 — memorise them, they are the basis of subnetting:</b> 2^1=2, 2^2=4, 2^3=8, 2^4=16, 2^5=32, 2^6=64, 2^7=128, 2^8=256, 2^9=512, 2^10=1,024, 2^11=2,048, 2^12=4,096, 2^16=65,536.", "privTitle": "🏠 Private IP Addresses (RFC 1918) — They Never Appear on the Internet", "privDesc": "These addresses are for internal networks only, and NAT is what lets them reach the internet.", "privTh1": "Range", "privTh2": "From", "privTh3": "To", "privNote": "And if you see a Windows device with an address starting with 169.254, it means it got no reply from a DHCP server (a self-assigned APIPA address) — check DHCP and the cable first.", "ntTitle": "🌐 The Full Tools in NetTools", "ntDesc": "CCNA question bank, exam simulator, networking labs, and more calculators — all in the NetTools app.", "ntOpen": "Open NetTools →", "ntApps": "All of Amr Mahdey's apps →", "ntCCNA": "CCNA learning site →", "ntCV": "CV Builder →", "statsLabel": "Statistics", "salCurrency": "EGP", "salFrUpTo": "Up to", "salCurrencyNet": "EGP net", "salFrNote": "A language premium, not a normal IT support salary. Requires French B2 + English B1.", "gulfSA": "Saudi riyal (SAR)", "gulfQA": "Qatari riyal (QAR)", "gulfKW": "Kuwaiti dinar (KWD)", "gulfBH": "Bahraini dinar (BHD)", "gulfNoteSA": "Riyadh ad, November 2026, one year of experience or more — an indicative figure, not a survey range.", "gulfNoteQA": "Doha ad; Indeed average ~4,214 — an indicative figure, not a survey range.", "gulfNoteKW": "Low confidence — general evidence for fresh graduates only; an indicative figure.", "gulfNoteBH": "Low confidence — general evidence for fresh graduates only; an indicative figure.", "salGulfDefault": "An indicative figure — not a survey range.", "salEg0a": "Starting out — depends on the company. ", "salEg0b": " EGP is the legal private-sector minimum from 1 January 2027.", "salEg1a": "With one year of experience — climbing gradually towards ", "salEg1b": " EGP.", "salEg2a": "After one or two years of experience — ", "salEg2b": " EGP, and sometimes ", "salEg2c": " EGP.", "salLoading": "Loading the salary ladder data…", "salNoData": "No data for this country.", "salRangeLabel": "Expected range", "salLoadErr": "Could not load the salary ladder data — reload the page.", "errIp": "Invalid IP address — enter 4 numbers between 0 and 255 separated by dots, e.g. 192.168.1.10", "errCidr": "The CIDR must be a number between 0 and 32.", "subNote32": "/32 is a single host address only.", "subNote31": "/31 is a special case (RFC 3021): both addresses are usable.", "subMask": "Network mask", "subNetwork": "Network address", "subBroadcast": "Broadcast address", "subTotal": "Total addresses", "subHosts": "Usable hosts", "subFirst": "First host", "subLast": "Last host", "subClass": "Class", "subType": "Address type", "eosErr": "Enter a valid monthly wage and years of service (numbers 0 or more).", "eosFirst": "Months due (first 5 years × 0.5)", "eosRest": "Months due (after 5 years × 1)", "eosEst": "Indicative estimate", "eosEstNote": "Indicative estimate only — not a final amount.", "convErr": "Enter a valid value (0 or more).", "tempErr": "Enter a valid value.", "pwNeedType": "Choose at least one type (letters / numbers / symbols).", "pwGenFirst": "Generate a password first.", "pwCopied": "✅ Copied.", "pwCopyFail": "Automatic copy failed — select the password and copy it manually.", "footApps": "Apps portal"}, "fr": {"pageTitle": "Outils gratuits | Amr Mahdey", "metaDesc": "Outils gratuits : calculatrice de subnetting, échelle des salaires, calculatrice d'indemnité de fin de service, convertisseurs d'unités, générateur de mots de passe et tableau IP / CIDR. Fonctionne dans le navigateur, sans inscription.", "brand": "Outils gratuits <span>Amr Mahdey</span>", "navSalary": "Salaires", "navEos": "Fin de service", "navConvert": "Convertisseurs", "navPassword": "Mot de passe", "navCidr": "Table CIDR", "themeToDark": "🌙 Mode sombre", "themeToLight": "☀️ Mode clair", "xnavLabel": "Sites d'Amr Mahdey", "xnavCCNA": "Apprendre CCNA", "xnavCV": "Créateur de CV", "xnavJob": "Recherche d'emploi", "xnavHR": "Affaires du personnel", "xnavFree": "Outils gratuits", "xnavPortfolio": "Portfolio", "xnavStore": "Boutique d'applications", "xnavEnglish": "Apprendre l'anglais", "heroTitle": "Outils gratuits <span>— sans inscription</span>", "heroLead": "Calculatrice de subnetting, échelle des salaires, calculatrice d'indemnité de fin de service, convertisseurs d'unités, générateur de mots de passe et tableau CIDR — chaque calcul se fait sur votre appareil, sans serveur et sans frais.", "ctaNet": "Tous les outils dans NetTools →", "ctaApps": "Toutes les applications", "stat1": "outils dans le navigateur", "stat2": "EGP — entièrement gratuit", "stat3": "compte ou inscription requis", "stat4": "fonctionne sur mobile et ordinateur", "subTitle": "🧮 Calculatrice de subnetting", "subDesc": "Saisissez une adresse IP et un CIDR pour obtenir le réseau, le broadcast et le nombre d'hôtes.", "subIpLabel": "Adresse IP", "subCidrLabel": "CIDR (/masque)", "calcBtn": "Calculer", "salTitle": "💼 Échelle des salaires — support IT", "salDesc": "Choisissez le pays et les années d'expérience pour voir la fourchette attendue. Chiffres vérifiés, minimum d'abord.", "salCountryLabel": "Pays", "salExpLabel": "Années d'expérience", "cEG": "Égypte", "cSA": "Arabie saoudite", "cKW": "Koweït", "cBH": "Bahreïn", "cQA": "Qatar", "salExp0": "0 — débutant", "salExp1": "1 an", "salExp2": "2 ans ou plus", "salBtn": "Afficher la fourchette", "eosTitle": "🏁 Calculatrice d'indemnité de fin de service (EOS)", "eosDesc": "Une estimation indicative de l'indemnité de fin de service, selon le salaire mensuel et les années de service.", "eosWageLabel": "Salaire mensuel", "eosYearsLabel": "Années de service", "eosBtn": "Calculer l'estimation", "convTitle": "🔄 Convertisseurs", "convDesc": "Unités de stockage, vitesse réseau et température — tout au même endroit.", "convStorageH": "Unités de stockage (base 1024)", "convValueLabel": "Valeur", "convUnitLabel": "Unité", "convBtn": "Convertir", "convSpeedH": "Vitesse réseau : Mbps ↔ Mo/s", "convSpeedNote": "Règle : 1 octet = 8 bits, donc Mo/s = Mbit/s ÷ 8.", "convTempH": "Température : Celsius ↔ Fahrenheit", "pwTitle": "🔑 Générateur de mots de passe", "pwDesc": "Un mot de passe fort et aléatoire — généré uniquement sur votre appareil, jamais envoyé ailleurs.", "pwLenPre": "Longueur :", "pwLenPost": "caractères", "pwLetters": "Lettres (A–Z, a–z)", "pwNumbers": "Chiffres (0–9)", "pwSymbols": "Symboles (!@#$%…)", "pwGenBtn": "Générer un mot de passe", "pwCopyBtn": "📋 Copier", "pwPlaceholder": "Appuyez sur « Générer un mot de passe »", "cidrTitle": "📋 Tableau IP / CIDR rapide", "cidrTh1": "Préfixe", "cidrTh2": "Masque", "cidrTh3": "Adresses totales", "cidrTh4": "Hôtes utilisables", "portsTitle": "🔌 Tableau des ports courants — mémorisez-les, vous les retrouverez à chaque panne", "portsTh1": "Port", "portsTh2": "Service", "portsTh3": "Utilisé pour", "osiTitle": "🧱 Le modèle OSI — les sept couches", "osiTh1": "Couche", "osiTh2": "Nom", "osiTh3": "Son rôle en un mot", "osiTh4": "Exemples", "t568Title": "🔧 Couleurs des câbles réseau : T568A et T568B", "t568Th1": "Broche", "colWG": "Blanc/Vert", "colG": "Vert", "colWO": "Blanc/Orange", "colB": "Bleu", "colWB": "Blanc/Bleu", "colO": "Orange", "colWBr": "Blanc/Brun", "colBr": "Brun", "binTitle": "🔢 Binaire, hexadécimal et décimal — aide-mémoire", "binTh1": "Décimal", "binTh2": "Binaire", "binTh3": "Hexadécimal", "privTitle": "🏠 Adresses IP privées (RFC 1918) — elles n'apparaissent jamais sur Internet", "privTh1": "Plage", "privTh2": "De", "privTh3": "À", "ntTitle": "🌐 Tous les outils dans NetTools", "ntOpen": "Ouvrir NetTools →", "ntApps": "Toutes les applications d'Amr Mahdey →", "ntCCNA": "Site d'apprentissage CCNA →", "ntCV": "Créateur de CV →", "statsLabel": "Statistiques", "salCurrency": "EGP", "gulfSA": "riyal saoudien (SAR)", "gulfQA": "riyal qatari (QAR)", "gulfKW": "dinar koweïtien (KWD)", "gulfBH": "dinar bahreïni (BHD)", "salRangeLabel": "Fourchette attendue", "salLoading": "Chargement des données salariales…", "salNoData": "Aucune donnée pour ce pays.", "salLoadErr": "Impossible de charger les données salariales — rechargez la page.", "errIp": "Adresse IP invalide — saisissez 4 nombres entre 0 et 255 séparés par des points, ex. 192.168.1.10", "errCidr": "Le CIDR doit être un nombre entre 0 et 32.", "subMask": "Masque de réseau", "subNetwork": "Adresse réseau", "subBroadcast": "Adresse de broadcast", "subTotal": "Adresses totales", "subHosts": "Hôtes utilisables", "subFirst": "Premier hôte", "subLast": "Dernier hôte", "subClass": "Classe", "subType": "Type d'adresse", "eosErr": "Saisissez un salaire mensuel et des années de service valides (nombres 0 ou plus).", "eosFirst": "Mois dus (5 premières années × 0,5)", "eosRest": "Mois dus (après 5 ans × 1)", "eosEst": "Estimation indicative", "eosEstNote": "Estimation indicative seulement — pas un montant définitif.", "convErr": "Saisissez une valeur valide (0 ou plus).", "tempErr": "Saisissez une valeur valide.", "pwNeedType": "Choisissez au moins un type (lettres / chiffres / symboles).", "pwGenFirst": "Générez d'abord un mot de passe.", "pwCopied": "✅ Copié.", "pwCopyFail": "Copie automatique impossible — sélectionnez le mot de passe et copiez-le manuellement.", "footApps": "Portail des applications"}, "it": {"pageTitle": "Strumenti gratuiti | Amr Mahdey", "metaDesc": "Strumenti gratuiti: calcolatore di subnetting, scala salariale, calcolatore di fine servizio, convertitori di unità, generatore di password e tabella IP / CIDR. Funziona nel browser, senza registrazione.", "brand": "Strumenti gratuiti <span>Amr Mahdey</span>", "navSalary": "Stipendi", "navEos": "Fine servizio", "navConvert": "Convertitori", "navPassword": "Password", "navCidr": "Tabella CIDR", "themeToDark": "🌙 Modalità scura", "themeToLight": "☀️ Modalità chiara", "xnavLabel": "Siti di Amr Mahdey", "xnavCCNA": "Impara CCNA", "xnavCV": "Creatore di CV", "xnavJob": "Ricerca lavoro", "xnavHR": "Affari del personale", "xnavFree": "Strumenti gratuiti", "xnavPortfolio": "Portfolio", "xnavStore": "Store delle app", "xnavEnglish": "Impara l'inglese", "heroTitle": "Strumenti gratuiti <span>— senza registrazione</span>", "heroLead": "Calcolatore di subnetting, scala salariale, calcolatore di fine servizio, convertitori di unità, generatore di password e tabella CIDR — ogni calcolo avviene sul tuo dispositivo, senza server e senza costi.", "ctaNet": "Tutti gli strumenti in NetTools →", "ctaApps": "Tutte le app", "stat1": "strumenti nel browser", "stat2": "EGP — completamente gratuito", "stat3": "account o registrazione richiesti", "stat4": "funziona su cellulare e computer", "subTitle": "🧮 Calcolatore di subnetting", "subDesc": "Inserisci un indirizzo IP e il CIDR per ottenere rete, broadcast e numero di host.", "subIpLabel": "Indirizzo IP", "subCidrLabel": "CIDR (/maschera)", "calcBtn": "Calcola", "salTitle": "💼 Scala salariale — supporto IT", "salDesc": "Scegli il paese e gli anni di esperienza per vedere l'intervallo atteso. Cifre verificate, minimo prima.", "salCountryLabel": "Paese", "salExpLabel": "Anni di esperienza", "cEG": "Egitto", "cSA": "Arabia Saudita", "cKW": "Kuwait", "cBH": "Bahrein", "cQA": "Qatar", "salExp0": "0 — inizio", "salExp1": "1 anno", "salExp2": "2 anni o più", "salBtn": "Mostra l'intervallo", "eosTitle": "🏁 Calcolatore di fine servizio (EOS)", "eosDesc": "Una stima indicativa del trattamento di fine servizio, in base allo stipendio mensile e agli anni di servizio.", "eosWageLabel": "Stipendio mensile", "eosYearsLabel": "Anni di servizio", "eosBtn": "Calcola la stima", "convTitle": "🔄 Convertitori", "convDesc": "Unità di archiviazione, velocità di rete e temperatura — tutto in un unico posto.", "convStorageH": "Unità di archiviazione (base 1024)", "convValueLabel": "Valore", "convUnitLabel": "Unità", "convBtn": "Converti", "convSpeedH": "Velocità di rete: Mbps ↔ MB/s", "convSpeedNote": "Regola: 1 byte = 8 bit, quindi MB/s = Mbps ÷ 8.", "convTempH": "Temperatura: Celsius ↔ Fahrenheit", "pwTitle": "🔑 Generatore di password", "pwDesc": "Una password forte e casuale — generata solo sul tuo dispositivo, mai inviata da nessuna parte.", "pwLenPre": "Lunghezza:", "pwLenPost": "caratteri", "pwLetters": "Lettere (A–Z, a–z)", "pwNumbers": "Numeri (0–9)", "pwSymbols": "Simboli (!@#$%…)", "pwGenBtn": "Genera una password", "pwCopyBtn": "📋 Copia", "pwPlaceholder": "Premi «Genera una password»", "cidrTitle": "📋 Tabella IP / CIDR rapida", "cidrTh1": "Prefisso", "cidrTh2": "Maschera", "cidrTh3": "Indirizzi totali", "cidrTh4": "Host utilizzabili", "portsTitle": "🔌 Tabella delle porte comuni — memorizzale, le incontrerai a ogni guasto", "portsTh1": "Porta", "portsTh2": "Servizio", "portsTh3": "Usato per", "osiTitle": "🧱 Il modello OSI — i sette livelli", "osiTh1": "Livello", "osiTh2": "Nome", "osiTh3": "Il suo compito in una parola", "osiTh4": "Esempi", "t568Title": "🔧 Colori dei cavi di rete: T568A e T568B", "t568Th1": "Pin", "colWG": "Bianco/Verde", "colG": "Verde", "colWO": "Bianco/Arancione", "colB": "Blu", "colWB": "Bianco/Blu", "colO": "Arancione", "colWBr": "Bianco/Marrone", "colBr": "Marrone", "binTitle": "🔢 Binario, esadecimale e decimale — riferimento rapido", "binTh1": "Decimale", "binTh2": "Binario", "binTh3": "Esadecimale", "privTitle": "🏠 Indirizzi IP privati (RFC 1918) — non compaiono mai su Internet", "privTh1": "Intervallo", "privTh2": "Da", "privTh3": "A", "ntTitle": "🌐 Tutti gli strumenti in NetTools", "ntOpen": "Apri NetTools →", "ntApps": "Tutte le app di Amr Mahdey →", "ntCCNA": "Sito per imparare CCNA →", "ntCV": "Creatore di CV →", "statsLabel": "Statistiche", "salCurrency": "EGP", "gulfSA": "riyal saudita (SAR)", "gulfQA": "riyal qatariota (QAR)", "gulfKW": "dinaro kuwaitiano (KWD)", "gulfBH": "dinaro del Bahrein (BHD)", "salRangeLabel": "Intervallo atteso", "salLoading": "Caricamento dei dati salariali…", "salNoData": "Nessun dato per questo paese.", "salLoadErr": "Impossibile caricare i dati salariali — ricarica la pagina.", "errIp": "Indirizzo IP non valido — inserisci 4 numeri tra 0 e 255 separati da punti, es. 192.168.1.10", "errCidr": "Il CIDR deve essere un numero tra 0 e 32.", "subMask": "Maschera di rete", "subNetwork": "Indirizzo di rete", "subBroadcast": "Indirizzo di broadcast", "subTotal": "Indirizzi totali", "subHosts": "Host utilizzabili", "subFirst": "Primo host", "subLast": "Ultimo host", "subClass": "Classe", "subType": "Tipo di indirizzo", "eosErr": "Inserisci uno stipendio mensile e anni di servizio validi (numeri 0 o più).", "eosFirst": "Mesi dovuti (primi 5 anni × 0,5)", "eosRest": "Mesi dovuti (dopo 5 anni × 1)", "eosEst": "Stima indicativa", "eosEstNote": "Solo una stima indicativa — non un importo definitivo.", "convErr": "Inserisci un valore valido (0 o più).", "tempErr": "Inserisci un valore valido.", "pwNeedType": "Scegli almeno un tipo (lettere / numeri / simboli).", "pwGenFirst": "Genera prima una password.", "pwCopied": "✅ Copiata.", "pwCopyFail": "Copia automatica non riuscita — seleziona la password e copiala manualmente.", "footApps": "Portale delle app"}, "es": {"pageTitle": "Herramientas gratuitas | Amr Mahdey", "metaDesc": "Herramientas gratuitas: calculadora de subnetting, escala salarial, calculadora de fin de servicio, conversores de unidades, generador de contraseñas y tabla IP / CIDR. Funciona en el navegador, sin registro.", "brand": "Herramientas gratuitas <span>Amr Mahdey</span>", "navSalary": "Salarios", "navEos": "Fin de servicio", "navConvert": "Conversores", "navPassword": "Contraseña", "navCidr": "Tabla CIDR", "themeToDark": "🌙 Modo oscuro", "themeToLight": "☀️ Modo claro", "xnavLabel": "Sitios de Amr Mahdey", "xnavCCNA": "Aprende CCNA", "xnavCV": "Creador de CV", "xnavJob": "Búsqueda de empleo", "xnavHR": "Asuntos de personal", "xnavFree": "Herramientas gratuitas", "xnavPortfolio": "Portafolio", "xnavStore": "Tienda de aplicaciones", "xnavEnglish": "Aprende inglés", "heroTitle": "Herramientas gratuitas <span>— sin registro</span>", "heroLead": "Calculadora de subnetting, escala salarial, calculadora de fin de servicio, conversores de unidades, generador de contraseñas y tabla CIDR — cada cálculo se hace en tu dispositivo, sin servidor y sin costo.", "ctaNet": "Todas las herramientas en NetTools →", "ctaApps": "Todas las aplicaciones", "stat1": "herramientas en el navegador", "stat2": "EGP — completamente gratis", "stat3": "cuenta o registro requeridos", "stat4": "funciona en móvil y ordenador", "subTitle": "🧮 Calculadora de subnetting", "subDesc": "Escribe una dirección IP y el CIDR para obtener la red, el broadcast y el número de hosts.", "subIpLabel": "Dirección IP", "subCidrLabel": "CIDR (/máscara)", "calcBtn": "Calcular", "salTitle": "💼 Escala salarial — soporte técnico", "salDesc": "Elige el país y los años de experiencia para ver el rango esperado. Cifras verificadas, mínimo primero.", "salCountryLabel": "País", "salExpLabel": "Años de experiencia", "cEG": "Egipto", "cSA": "Arabia Saudita", "cKW": "Kuwait", "cBH": "Baréin", "cQA": "Catar", "salExp0": "0 — empezando", "salExp1": "1 año", "salExp2": "2 años o más", "salBtn": "Mostrar el rango", "eosTitle": "🏁 Calculadora de fin de servicio (EOS)", "eosDesc": "Una estimación indicativa de la indemnización por fin de servicio, según el salario mensual y los años de servicio.", "eosWageLabel": "Salario mensual", "eosYearsLabel": "Años de servicio", "eosBtn": "Calcular la estimación", "convTitle": "🔄 Conversores", "convDesc": "Unidades de almacenamiento, velocidad de red y temperatura — todo en un solo lugar.", "convStorageH": "Unidades de almacenamiento (base 1024)", "convValueLabel": "Valor", "convUnitLabel": "Unidad", "convBtn": "Convertir", "convSpeedH": "Velocidad de red: Mbps ↔ MB/s", "convSpeedNote": "Regla: 1 byte = 8 bits, así que MB/s = Mbps ÷ 8.", "convTempH": "Temperatura: Celsius ↔ Fahrenheit", "pwTitle": "🔑 Generador de contraseñas", "pwDesc": "Una contraseña fuerte y aleatoria — generada solo en tu dispositivo, nunca enviada a ningún lugar.", "pwLenPre": "Longitud:", "pwLenPost": "caracteres", "pwLetters": "Letras (A–Z, a–z)", "pwNumbers": "Números (0–9)", "pwSymbols": "Símbolos (!@#$%…)", "pwGenBtn": "Generar una contraseña", "pwCopyBtn": "📋 Copiar", "pwPlaceholder": "Pulsa «Generar una contraseña»", "cidrTitle": "📋 Tabla rápida de IP / CIDR", "cidrTh1": "Prefijo", "cidrTh2": "Máscara", "cidrTh3": "Direcciones totales", "cidrTh4": "Hosts utilizables", "portsTitle": "🔌 Tabla de puertos comunes — memorízalos, los encontrarás en cada fallo", "portsTh1": "Puerto", "portsTh2": "Servicio", "portsTh3": "Se usa para", "osiTitle": "🧱 El modelo OSI — las siete capas", "osiTh1": "Capa", "osiTh2": "Nombre", "osiTh3": "Su función en una palabra", "osiTh4": "Ejemplos", "t568Title": "🔧 Colores del cable de red: T568A y T568B", "t568Th1": "Pin", "colWG": "Blanco/Verde", "colG": "Verde", "colWO": "Blanco/Naranja", "colB": "Azul", "colWB": "Blanco/Azul", "colO": "Naranja", "colWBr": "Blanco/Marrón", "colBr": "Marrón", "binTitle": "🔢 Binario, hexadecimal y decimal — referencia rápida", "binTh1": "Decimal", "binTh2": "Binario", "binTh3": "Hexadecimal", "privTitle": "🏠 Direcciones IP privadas (RFC 1918) — nunca aparecen en Internet", "privTh1": "Rango", "privTh2": "Desde", "privTh3": "Hasta", "ntTitle": "🌐 Todas las herramientas en NetTools", "ntOpen": "Abrir NetTools →", "ntApps": "Todas las aplicaciones de Amr Mahdey →", "ntCCNA": "Sitio para aprender CCNA →", "ntCV": "Creador de CV →", "statsLabel": "Estadísticas", "salCurrency": "EGP", "gulfSA": "riyal saudí (SAR)", "gulfQA": "riyal catarí (QAR)", "gulfKW": "dinar kuwaití (KWD)", "gulfBH": "dinar bareiní (BHD)", "salRangeLabel": "Rango esperado", "salLoading": "Cargando los datos salariales…", "salNoData": "No hay datos para este país.", "salLoadErr": "No se pudieron cargar los datos salariales — recarga la página.", "errIp": "Dirección IP no válida — escribe 4 números entre 0 y 255 separados por puntos, ej. 192.168.1.10", "errCidr": "El CIDR debe ser un número entre 0 y 32.", "subMask": "Máscara de red", "subNetwork": "Dirección de red", "subBroadcast": "Dirección de broadcast", "subTotal": "Direcciones totales", "subHosts": "Hosts utilizables", "subFirst": "Primer host", "subLast": "Último host", "subClass": "Clase", "subType": "Tipo de dirección", "eosErr": "Escribe un salario mensual y años de servicio válidos (números 0 o más).", "eosFirst": "Meses adeudados (primeros 5 años × 0,5)", "eosRest": "Meses adeudados (después de 5 años × 1)", "eosEst": "Estimación indicativa", "eosEstNote": "Solo una estimación indicativa — no un importe definitivo.", "convErr": "Escribe un valor válido (0 o más).", "tempErr": "Escribe un valor válido.", "pwNeedType": "Elige al menos un tipo (letras / números / símbolos).", "pwGenFirst": "Genera primero una contraseña.", "pwCopied": "✅ Copiada.", "pwCopyFail": "La copia automática falló — selecciona la contraseña y cópiala manualmente.", "footApps": "Portal de aplicaciones"}, "de": {"pageTitle": "Kostenlose Tools | Amr Mahdey", "metaDesc": "Kostenlose Tools: Subnetting-Rechner, Gehaltsleiter, Abfindungsrechner, Einheitenumrechner, Passwort-Generator und IP-/CIDR-Tabelle. Läuft im Browser, ohne Anmeldung.", "brand": "Kostenlose Tools <span>Amr Mahdey</span>", "navSalary": "Gehälter", "navEos": "Abfindung", "navConvert": "Umrechner", "navPassword": "Passwort", "navCidr": "CIDR-Tabelle", "themeToDark": "🌙 Dunkelmodus", "themeToLight": "☀️ Heller Modus", "xnavLabel": "Websites von Amr Mahdey", "xnavCCNA": "CCNA lernen", "xnavCV": "Lebenslauf-Builder", "xnavJob": "Jobsuche", "xnavHR": "Personalangelegenheiten", "xnavFree": "Kostenlose Tools", "xnavPortfolio": "Portfolio", "xnavStore": "App-Store", "xnavEnglish": "Englisch lernen", "heroTitle": "Kostenlose Tools <span>— ohne Anmeldung</span>", "heroLead": "Subnetting-Rechner, Gehaltsleiter, Abfindungsrechner, Einheitenumrechner, Passwort-Generator und CIDR-Tabelle — jede Berechnung läuft auf deinem Gerät, ohne Server und ohne Kosten.", "ctaNet": "Alle Tools in NetTools →", "ctaApps": "Alle Apps", "stat1": "Tools direkt im Browser", "stat2": "EGP — völlig kostenlos", "stat3": "Konto oder Anmeldung erforderlich", "stat4": "funktioniert auf Handy und Computer", "subTitle": "🧮 Subnetting-Rechner", "subDesc": "Gib eine IP-Adresse und CIDR ein und erhalte Netzwerk, Broadcast und Hostanzahl.", "subIpLabel": "IP-Adresse", "subCidrLabel": "CIDR (/Maske)", "calcBtn": "Berechnen", "salTitle": "💼 Gehaltsleiter — IT-Support", "salDesc": "Wähle Land und Berufserfahrung, um die erwartete Spanne zu sehen. Geprüfte Zahlen, Minimum zuerst.", "salCountryLabel": "Land", "salExpLabel": "Berufserfahrung (Jahre)", "cEG": "Ägypten", "cSA": "Saudi-Arabien", "cKW": "Kuwait", "cBH": "Bahrain", "cQA": "Katar", "salExp0": "0 — Einstieg", "salExp1": "1 Jahr", "salExp2": "2 Jahre oder mehr", "salBtn": "Spanne anzeigen", "eosTitle": "🏁 Abfindungsrechner (EOS)", "eosDesc": "Eine unverbindliche Schätzung der Abfindung nach Monatslohn und Dienstjahren.", "eosWageLabel": "Monatslohn", "eosYearsLabel": "Dienstjahre", "eosBtn": "Schätzung berechnen", "convTitle": "🔄 Umrechner", "convDesc": "Speichereinheiten, Netzwerkgeschwindigkeit und Temperatur — alles an einem Ort.", "convStorageH": "Speichereinheiten (Basis 1024)", "convValueLabel": "Wert", "convUnitLabel": "Einheit", "convBtn": "Umrechnen", "convSpeedH": "Netzwerkgeschwindigkeit: Mbps ↔ MB/s", "convSpeedNote": "Regel: 1 Byte = 8 Bit, also MB/s = Mbps ÷ 8.", "convTempH": "Temperatur: Celsius ↔ Fahrenheit", "pwTitle": "🔑 Passwort-Generator", "pwDesc": "Ein starkes Zufallspasswort — nur auf deinem Gerät erzeugt, nirgendwohin gesendet.", "pwLenPre": "Länge:", "pwLenPost": "Zeichen", "pwLetters": "Buchstaben (A–Z, a–z)", "pwNumbers": "Ziffern (0–9)", "pwSymbols": "Symbole (!@#$%…)", "pwGenBtn": "Passwort erzeugen", "pwCopyBtn": "📋 Kopieren", "pwPlaceholder": "Klicke auf „Passwort erzeugen“", "cidrTitle": "📋 Schnelle IP-/CIDR-Tabelle", "cidrTh1": "Präfix", "cidrTh2": "Maske", "cidrTh3": "Adressen gesamt", "cidrTh4": "Nutzbare Hosts", "portsTitle": "🔌 Tabelle der gängigen Ports — merk sie dir, du triffst sie bei jedem Fehler", "portsTh1": "Port", "portsTh2": "Dienst", "portsTh3": "Verwendet für", "osiTitle": "🧱 Das OSI-Modell — die sieben Schichten", "osiTh1": "Schicht", "osiTh2": "Name", "osiTh3": "Ihre Aufgabe in einem Wort", "osiTh4": "Beispiele", "t568Title": "🔧 Netzwerkkabelfarben: T568A und T568B", "t568Th1": "Pin", "colWG": "Weiß/Grün", "colG": "Grün", "colWO": "Weiß/Orange", "colB": "Blau", "colWB": "Weiß/Blau", "colO": "Orange", "colWBr": "Weiß/Braun", "colBr": "Braun", "binTitle": "🔢 Binär, hexadezimal und dezimal — Kurzreferenz", "binTh1": "Dezimal", "binTh2": "Binär", "binTh3": "Hexadezimal", "privTitle": "🏠 Private IP-Adressen (RFC 1918) — sie erscheinen nie im Internet", "privTh1": "Bereich", "privTh2": "Von", "privTh3": "Bis", "ntTitle": "🌐 Die vollständigen Tools in NetTools", "ntOpen": "NetTools öffnen →", "ntApps": "Alle Apps von Amr Mahdey →", "ntCCNA": "CCNA-Lernseite →", "ntCV": "Lebenslauf-Builder →", "statsLabel": "Statistiken", "salCurrency": "EGP", "gulfSA": "Saudi-Riyal (SAR)", "gulfQA": "Katar-Riyal (QAR)", "gulfKW": "Kuwait-Dinar (KWD)", "gulfBH": "Bahrain-Dinar (BHD)", "salRangeLabel": "Erwartete Spanne", "salLoading": "Gehaltsdaten werden geladen…", "salNoData": "Keine Daten für dieses Land.", "salLoadErr": "Gehaltsdaten konnten nicht geladen werden — Seite neu laden.", "errIp": "Ungültige IP-Adresse — gib 4 Zahlen zwischen 0 und 255 ein, getrennt durch Punkte, z. B. 192.168.1.10", "errCidr": "Die CIDR muss eine Zahl zwischen 0 und 32 sein.", "subMask": "Netzwerkmaske", "subNetwork": "Netzwerkadresse", "subBroadcast": "Broadcast-Adresse", "subTotal": "Adressen gesamt", "subHosts": "Nutzbare Hosts", "subFirst": "Erster Host", "subLast": "Letzter Host", "subClass": "Klasse", "subType": "Adresstyp", "eosErr": "Gib einen gültigen Monatslohn und gültige Dienstjahre ein (Zahlen 0 oder mehr).", "eosFirst": "Monate fällig (erste 5 Jahre × 0,5)", "eosRest": "Monate fällig (nach 5 Jahren × 1)", "eosEst": "Unverbindliche Schätzung", "eosEstNote": "Nur eine unverbindliche Schätzung — kein Endbetrag.", "convErr": "Gib einen gültigen Wert ein (0 oder mehr).", "tempErr": "Gib einen gültigen Wert ein.", "pwNeedType": "Wähle mindestens einen Typ (Buchstaben / Ziffern / Symbole).", "pwGenFirst": "Erzeuge zuerst ein Passwort.", "pwCopied": "✅ Kopiert.", "pwCopyFail": "Automatisches Kopieren fehlgeschlagen — markiere das Passwort und kopiere es manuell.", "footApps": "App-Portal"}, "tr": {"pageTitle": "Ücretsiz Araçlar | Amr Mahdey", "metaDesc": "Ücretsiz araçlar: Subnet hesaplayıcı, maaş merdiveni, hizmet sonu tazminatı hesaplayıcı, birim dönüştürücüler, şifre oluşturucu ve IP / CIDR tablosu. Tarayıcıda çalışır, kayıt gerekmez.", "brand": "Ücretsiz Araçlar <span>Amr Mahdey</span>", "navSalary": "Maaşlar", "navEos": "Hizmet sonu", "navConvert": "Dönüştürücüler", "navPassword": "Şifre", "navCidr": "CIDR tablosu", "themeToDark": "🌙 Koyu mod", "themeToLight": "☀️ Açık mod", "xnavLabel": "Amr Mahdey'in siteleri", "xnavCCNA": "CCNA öğren", "xnavCV": "CV Oluşturucu", "xnavJob": "İş Arama", "xnavHR": "Personel İşleri", "xnavFree": "Ücretsiz Araçlar", "xnavPortfolio": "Portföy", "xnavStore": "Uygulama Mağazası", "xnavEnglish": "İngilizce öğren", "heroTitle": "Ücretsiz Araçlar <span>— kayıt yok</span>", "heroLead": "Subnet hesaplayıcı, maaş merdiveni, hizmet sonu tazminatı hesaplayıcı, birim dönüştürücüler, şifre oluşturucu ve CIDR tablosu — her hesaplama cihazınızda yapılır, sunucu yok, ücret yok.", "ctaNet": "Tüm araçlar NetTools'ta →", "ctaApps": "Tüm uygulamalar", "stat1": "doğrudan tarayıcıda çalışan araçlar", "stat2": "EGP — tamamen ücretsiz", "stat3": "hesap veya kayıt gerekli", "stat4": "mobil ve bilgisayarda çalışır", "subTitle": "🧮 Subnet Hesaplayıcı", "subDesc": "Bir IP adresi ve CIDR girin; ağı, broadcast adresini ve cihaz sayısını görün.", "subIpLabel": "IP adresi", "subCidrLabel": "CIDR (/maske)", "calcBtn": "Hesapla", "salTitle": "💼 Maaş Merdiveni — BT Destek", "salDesc": "Beklenen aralığı görmek için ülkeyi ve deneyim yılını seçin. Doğrulanmış rakamlar, önce minimum.", "salCountryLabel": "Ülke", "salExpLabel": "Deneyim yılı", "cEG": "Mısır", "cSA": "Suudi Arabistan", "cKW": "Kuveyt", "cBH": "Bahreyn", "cQA": "Katar", "salExp0": "0 — başlangıç", "salExp1": "1 yıl", "salExp2": "2 yıl veya daha fazla", "salBtn": "Aralığı göster", "eosTitle": "🏁 Hizmet Sonu Tazminatı (EOS) Hesaplayıcı", "eosDesc": "Aylık ücret ve hizmet yılına göre hizmet sonu tazminatının gösterge niteliğinde bir tahmini.", "eosWageLabel": "Aylık ücret", "eosYearsLabel": "Hizmet yılı", "eosBtn": "Tahmini hesapla", "convTitle": "🔄 Dönüştürücüler", "convDesc": "Depolama birimleri, ağ hızı ve sıcaklık — hepsi tek bir yerde.", "convStorageH": "Depolama birimleri (taban 1024)", "convValueLabel": "Değer", "convUnitLabel": "Birim", "convBtn": "Dönüştür", "convSpeedH": "Ağ hızı: Mbps ↔ MB/s", "convSpeedNote": "Kural: 1 bayt = 8 bit, yani MB/s = Mbps ÷ 8.", "convTempH": "Sıcaklık: Celsius ↔ Fahrenheit", "pwTitle": "🔑 Şifre Oluşturucu", "pwDesc": "Güçlü rastgele bir şifre — yalnızca cihazınızda oluşturulur, hiçbir yere gönderilmez.", "pwLenPre": "Uzunluk:", "pwLenPost": "karakter", "pwLetters": "Harfler (A–Z, a–z)", "pwNumbers": "Rakamlar (0–9)", "pwSymbols": "Semboller (!@#$%…)", "pwGenBtn": "Şifre oluştur", "pwCopyBtn": "📋 Kopyala", "pwPlaceholder": "«Şifre oluştur» düğmesine basın", "cidrTitle": "📋 Hızlı IP / CIDR Tablosu", "cidrTh1": "Önek", "cidrTh2": "Maske", "cidrTh3": "Toplam adres", "cidrTh4": "Kullanılabilir cihaz", "portsTitle": "🔌 Yaygın Bağlantı Noktaları Tablosu — ezberleyin, her arızada karşınıza çıkacak", "portsTh1": "Bağlantı noktası", "portsTh2": "Hizmet", "portsTh3": "Kullanımı", "osiTitle": "🧱 OSI Modeli — Yedi Katman", "osiTh1": "Katman", "osiTh2": "Ad", "osiTh3": "Görevi tek kelimeyle", "osiTh4": "Örnekler", "t568Title": "🔧 Ağ Kablosu Renkleri: T568A ve T568B", "t568Th1": "Pin", "colWG": "Beyaz/Yeşil", "colG": "Yeşil", "colWO": "Beyaz/Turuncu", "colB": "Mavi", "colWB": "Beyaz/Mavi", "colO": "Turuncu", "colWBr": "Beyaz/Kahverengi", "colBr": "Kahverengi", "binTitle": "🔢 İkili, On Altılı ve Onlu — Hızlı Başvuru", "binTh1": "Onlu", "binTh2": "İkili", "binTh3": "On altılı", "privTitle": "🏠 Özel IP Adresleri (RFC 1918) — İnternette Asla Görünmezler", "privTh1": "Aralık", "privTh2": "Başlangıç", "privTh3": "Bitiş", "ntTitle": "🌐 Tüm Araçlar NetTools'ta", "ntOpen": "NetTools'u aç →", "ntApps": "Amr Mahdey'in tüm uygulamaları →", "ntCCNA": "CCNA öğrenme sitesi →", "ntCV": "CV Oluşturucu →", "statsLabel": "İstatistikler", "salCurrency": "EGP", "gulfSA": "Suudi riyali (SAR)", "gulfQA": "Katar riyali (QAR)", "gulfKW": "Kuveyt dinarı (KWD)", "gulfBH": "Bahreyn dinarı (BHD)", "salRangeLabel": "Beklenen aralık", "salLoading": "Maaş verileri yükleniyor…", "salNoData": "Bu ülke için veri yok.", "salLoadErr": "Maaş verileri yüklenemedi — sayfayı yenileyin.", "errIp": "Geçersiz IP adresi — 0 ile 255 arasında, noktalarla ayrılmış 4 sayı girin, örn. 192.168.1.10", "errCidr": "CIDR, 0 ile 32 arasında bir sayı olmalıdır.", "subMask": "Ağ maskesi", "subNetwork": "Ağ adresi", "subBroadcast": "Broadcast adresi", "subTotal": "Toplam adres", "subHosts": "Kullanılabilir cihaz", "subFirst": "İlk cihaz", "subLast": "Son cihaz", "subClass": "Sınıf", "subType": "Adres türü", "eosErr": "Geçerli bir aylık ücret ve hizmet yılı girin (0 veya daha büyük sayılar).", "eosFirst": "Hak edilen ay (ilk 5 yıl × 0,5)", "eosRest": "Hak edilen ay (5 yıldan sonra × 1)", "eosEst": "Gösterge niteliğinde tahmin", "eosEstNote": "Yalnızca gösterge niteliğinde bir tahmin — kesin tutar değil.", "convErr": "Geçerli bir değer girin (0 veya daha büyük).", "tempErr": "Geçerli bir değer girin.", "pwNeedType": "En az bir tür seçin (harf / rakam / sembol).", "pwGenFirst": "Önce bir şifre oluşturun.", "pwCopied": "✅ Kopyalandı.", "pwCopyFail": "Otomatik kopyalama başarısız — şifreyi seçip manuel olarak kopyalayın.", "footApps": "Uygulama portalı"}};
+function t(lang,key){var d=DICT[lang]||{};if(d[key]!=null)return d[key];if(DICT.en[key]!=null)return DICT.en[key];return DICT.ar[key]||"";}
+var currentLang="en";
+var pwGenerated=false;
+function setThemeLabel(){var lab=document.getElementById("themeLabel");if(!lab)return;var dark=document.documentElement.getAttribute("data-theme")==="dark";lab.textContent=t(currentLang,dark?"themeToLight":"themeToDark");}
+function applyLang(lang){
+  if(LANGS.indexOf(lang)<0)lang="en";
+  currentLang=lang;
+  var root=document.documentElement;
+  root.lang=lang; root.dir=(lang==="ar")?"rtl":"ltr";
+  document.title=t(lang,"pageTitle");
+  var md=document.querySelector('meta[name="description"]'); if(md)md.setAttribute("content",t(lang,"metaDesc"));
+  var els=document.querySelectorAll("[data-i18n]");
+  for(var i=0;i<els.length;i++){var k=els[i].getAttribute("data-i18n");els[i].innerHTML=t(lang,k);}
+  var xn=document.querySelector(".amui-xnav"); if(xn)xn.setAttribute("aria-label",t(lang,"xnavLabel"));
+  var st=document.querySelector(".amr-stats-section"); if(st)st.setAttribute("aria-label",t(lang,"statsLabel"));
+  var ll=document.getElementById("langLabel");if(ll)ll.textContent=LANG_NAMES[lang]||lang;
+  updateLangMenu();
+  setThemeLabel();
+  var pw=document.getElementById("pwOut"); if(pw&&!pwGenerated)pw.textContent=t(lang,"pwPlaceholder");
+  try{localStorage.setItem("amr-lang-v1",lang);}catch(e){}
+  try{if(typeof window.amrStatsRender==="function")window.amrStatsRender();}catch(e){}
+  try{calcSubnet();}catch(e){}
+  try{calcEos();}catch(e){}
+  try{convertBytes();}catch(e){}
+  try{convertSpeed();}catch(e){}
+  try{convertTemp();}catch(e){}
+  try{if(typeof SALARY_LADDER!=="undefined"&&SALARY_LADDER)calcSalary();}catch(e){}
+}
+function langMenuItems(){return Array.prototype.slice.call(document.querySelectorAll('#langMenu [role="menuitemradio"]'));}
+function updateLangMenu(){
+  var m=document.getElementById("langMenu"); if(!m)return;
+  var items=langMenuItems();
+  for(var i=0;i<items.length;i++){
+    var on=items[i].getAttribute("data-lang")===currentLang;
+    items[i].setAttribute("aria-checked",on?"true":"false");
+    if(on)items[i].classList.add("on"); else items[i].classList.remove("on");
+  }
+}
+function openLangMenu(){
+  var m=document.getElementById("langMenu"),b=document.getElementById("langBtn");
+  if(!m||!b)return;
+  m.hidden=false; b.setAttribute("aria-expanded","true"); updateLangMenu();
+  var r=m.getBoundingClientRect();
+  var vw=(window.visualViewport&&window.visualViewport.width)||window.innerWidth||document.documentElement.clientWidth;
+  var dx=0;
+  if(r.right>vw-8)dx=(vw-8)-r.right;
+  if(r.left+dx<8)dx=8-r.left;
+  m.style.transform=dx?("translateX("+dx+"px)"):"";
+  var cur=m.querySelector(".on")||langMenuItems()[0];
+  if(cur)cur.focus();
+}
+function closeLangMenu(refocus){
+  var m=document.getElementById("langMenu"),b=document.getElementById("langBtn");
+  if(!m||!b||m.hidden)return;
+  m.hidden=true; b.setAttribute("aria-expanded","false"); m.style.transform="";
+  if(refocus)b.focus();
+}
+function toggleLangMenu(ev){if(ev)ev.stopPropagation();var m=document.getElementById("langMenu");if(!m)return;if(m.hidden)openLangMenu();else closeLangMenu(false);}
+function selectLangMenu(l){applyLang(l);closeLangMenu(false);}
+document.addEventListener("click",function(ev){var w=(ev.target&&ev.target.closest)?ev.target.closest(".lang-wrap"):null;if(!w)closeLangMenu(false);});
+document.addEventListener("keydown",function(ev){
+  var m=document.getElementById("langMenu"); if(!m||m.hidden)return;
+  if(ev.key==="Escape"){ev.preventDefault();closeLangMenu(true);return;}
+  if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){
+    ev.preventDefault();
+    var items=langMenuItems(); if(!items.length)return;
+    var idx=items.indexOf(document.activeElement);
+    if(idx<0)idx=(ev.key==="ArrowDown")?-1:0;
+    var next=(ev.key==="ArrowDown")?(idx+1)%items.length:(idx-1+items.length)%items.length;
+    items[next].focus();
+  }
+});
+try{
+  var lb=document.getElementById("langBtn");if(lb)lb.addEventListener("click",function(ev){toggleLangMenu(ev);});
+  var __mi=document.querySelectorAll("#langMenu [data-lang]");
+  for(var __q=0;__q<__mi.length;__q++){__mi[__q].addEventListener("click",function(){selectLangMenu(this.getAttribute("data-lang"));});}
+}catch(e){}
+</script>
+
 <script>
 "use strict";
 /* ---------- theme ---------- */
@@ -569,10 +669,10 @@ const root=document.documentElement;
 document.getElementById('themeBtn').addEventListener('click',()=>{
   const dark=root.getAttribute('data-theme')==='dark';
   root.setAttribute('data-theme',dark?'light':'dark');
-  document.getElementById('themeBtn').textContent=dark?'🌙 ليلي':'☀️ نهاري';
+  setThemeLabel();
   try{localStorage.setItem('freetools-theme',dark?'light':'dark')}catch(e){}
 });
-try{if(localStorage.getItem('freetools-theme')==='dark'){root.setAttribute('data-theme','dark');document.getElementById('themeBtn').textContent='☀️ نهاري'}}catch(e){}
+try{if(localStorage.getItem('freetools-theme')==='dark'){root.setAttribute('data-theme','dark');}}catch(e){}
 
 /* ---------- helpers ---------- */
 /* fmtLocale: locale number formatting for display. (Shared data/eos-v1.js defines
@@ -586,24 +686,24 @@ function calcSubnet(){
   err.innerHTML='';out.innerHTML='';
   const ip=document.getElementById('ipIn').value.trim();
   const cidr=parseInt(document.getElementById('cidrIn').value,10);
-  if(ipToInt(ip)===null){err.innerHTML='<div class="error">عنوان IP غير صحيح — اكتب 4 أرقام بين 0 و 255 مفصولة بنقاط، مثال: 192.168.1.10</div>';return;}
-  if(isNaN(cidr)||cidr<0||cidr>32){err.innerHTML='<div class="error">الـ CIDR لازم يكون رقماً بين 0 و 32.</div>';return;}
+  if(ipToInt(ip)===null){err.innerHTML='<div class="error">'+t(currentLang,'errIp')+'</div>';return;}
+  if(isNaN(cidr)||cidr<0||cidr>32){err.innerHTML='<div class="error">'+t(currentLang,'errCidr')+'</div>';return;}
   const r=subnetInfo(ip,cidr);
   if(r.error){err.innerHTML='<div class="error">'+r.error+'</div>';return;}
   const total=Math.pow(2,32-cidr);
   let note='';
-  if(cidr===32) note='/32 عنوان مضيف واحد فقط.';
-  else if(cidr===31) note='/31 حالة خاصة (RFC 3021): العنوانان قابلان للاستخدام.';
+  if(cidr===32) note=t(currentLang,'subNote32');
+  else if(cidr===31) note=t(currentLang,'subNote31');
   out.innerHTML=
-    '<div class="row"><span>قناع الشبكة (Mask)</span><b>'+r.mask+'</b></div>'+
-    '<div class="row"><span>عنوان الشبكة (Network)</span><b>'+r.network+'</b></div>'+
-    '<div class="row"><span>عنوان البث (Broadcast)</span><b>'+r.broadcast+'</b></div>'+
-    '<div class="row"><span>إجمالي العناوين</span><b>'+fmtLocale(total)+'</b></div>'+
-    '<div class="row"><span>الأجهزة القابلة للاستخدام</span><b>'+r.hosts+'</b></div>'+
-    '<div class="row"><span>أول جهاز</span><b>'+r.first+'</b></div>'+
-    '<div class="row"><span>آخر جهاز</span><b>'+r.last+'</b></div>'+
-    '<div class="row"><span>الفئة (Class)</span><b>'+r.cls+'</b></div>'+
-    '<div class="row"><span>نوع العنوان</span><b>'+r.type+'</b></div>'+
+    '<div class="row"><span>'+t(currentLang,'subMask')+'</span><b>'+r.mask+'</b></div>'+
+    '<div class="row"><span>'+t(currentLang,'subNetwork')+'</span><b>'+r.network+'</b></div>'+
+    '<div class="row"><span>'+t(currentLang,'subBroadcast')+'</span><b>'+r.broadcast+'</b></div>'+
+    '<div class="row"><span>'+t(currentLang,'subTotal')+'</span><b>'+fmtLocale(total)+'</b></div>'+
+    '<div class="row"><span>'+t(currentLang,'subHosts')+'</span><b>'+r.hosts+'</b></div>'+
+    '<div class="row"><span>'+t(currentLang,'subFirst')+'</span><b>'+r.first+'</b></div>'+
+    '<div class="row"><span>'+t(currentLang,'subLast')+'</span><b>'+r.last+'</b></div>'+
+    '<div class="row"><span>'+t(currentLang,'subClass')+'</span><b>'+r.cls+'</b></div>'+
+    '<div class="row"><span>'+t(currentLang,'subType')+'</span><b>'+r.type+'</b></div>'+
     (note?'<div class="note">'+note+'</div>':'');
 }
 
@@ -614,36 +714,38 @@ function calcSubnet(){
    the Hub maxima. Numbers come from the JSON; only the Arabic labels/notes
    are local. Loaded by fetch at init; calcSalary() waits for it. */
 var SALARY_LADDER=null;
-var GULF_LABEL={SA:'ريال سعودي (SAR)',QA:'ريال قطري (QAR)',KW:'دينار كويتي (KWD)',BH:'دينار بحريني (BHD)'};
-var GULF_NOTE={SA:'إعلان الرياض نوفمبر 2026، خبرة سنة فأكثر — رقم استرشادي، وليس نطاق مسح.',
-  QA:'إعلان الدوحة؛ متوسط Indeed ‏~4,214 — رقم استرشادي، وليس نطاق مسح.',
-  KW:'ثقة منخفضة — أدلة عامة لحديثي التخرج فقط، رقم استرشادي.',
-  BH:'ثقة منخفضة — أدلة عامة لحديثي التخرج فقط، رقم استرشادي.'};
+function gulfLabel(c){return t(currentLang,'gulf'+c);}
+function gulfNote(c){return t(currentLang,'gulfNote'+c);}
 function salaryData(country,exp){
-  if(!SALARY_LADDER) return {range:'…',note:'جارٍ تحميل بيانات سلم المرتبات…'};
+  if(!SALARY_LADDER) return {range:'…',note:t(currentLang,'salLoading')};
   if(country==='EG'){
     const eg=SALARY_LADDER.egyptLadder;
     const starts=eg.startingPoints, minWage=eg.minimumWagePrivateSector.amount;
-    if(exp===0) return {range:fmtLocale(starts[0])+' – '+fmtLocale(starts[starts.length-1])+' جنيه',note:'بداية — حسب الشركة. '+fmtLocale(minWage)+' جنيه هو الحد الأدنى القانوني للقطاع الخاص من 1 يناير 2027.'};
-    if(exp===1) return {range:fmtLocale(minWage)+' – '+fmtLocale(eg.climbsTo)+' جنيه',note:'مع سنة خبرة — يصعد تدريجياً نحو '+fmtLocale(eg.climbsTo)+' جنيه.'};
+    if(exp===0) return {range:fmtLocale(starts[0])+' – '+fmtLocale(starts[starts.length-1])+' '+t(currentLang,'salCurrency'),note:t(currentLang,'salEg0a')+fmtLocale(minWage)+t(currentLang,'salEg0b')};
+    if(exp===1) return {range:fmtLocale(minWage)+' – '+fmtLocale(eg.climbsTo)+' '+t(currentLang,'salCurrency'),note:t(currentLang,'salEg1a')+fmtLocale(eg.climbsTo)+t(currentLang,'salEg1b')};
     const w=eg.with1to2YearsExperience;
-    return {range:fmtLocale(w.min)+' – '+fmtLocale(w.max)+' جنيه',note:'بعد سنة أو سنتين خبرة — '+fmtLocale(w.min)+' جنيه، وأحياناً '+fmtLocale(w.max)+' جنيه.'};
+    return {range:fmtLocale(w.min)+' – '+fmtLocale(w.max)+' '+t(currentLang,'salCurrency'),note:t(currentLang,'salEg2a')+fmtLocale(w.min)+t(currentLang,'salEg2b')+fmtLocale(w.max)+t(currentLang,'salEg2c')};
+  }
+  if(country==='FR'){
+    const fr=SALARY_LADDER.egyptBpo?SALARY_LADDER.egyptBpo.frenchAccount:null;
+    if(!fr||!fr.range||fr.range.max==null) return {range:'…',note:t(currentLang,'salNoData')};
+    return {range:t(currentLang,'salFrUpTo')+' '+fmtLocale(fr.range.max)+' '+t(currentLang,'salCurrencyNet'),note:t(currentLang,'salFrNote')};
   }
   const g=SALARY_LADDER.gulf.find(function(x){return x.id===country.toLowerCase();});
-  if(!g) return {range:'…',note:'لا توجد بيانات لهذه الدولة.'};
-  return {range:fmtLocale(g.range.min)+' – '+fmtLocale(g.range.max)+' '+GULF_LABEL[country],note:GULF_NOTE[country]||'رقم استرشادي — وليس نطاق مسح.'};
+  if(!g) return {range:'…',note:t(currentLang,'salNoData')};
+  return {range:fmtLocale(g.range.min)+' – '+fmtLocale(g.range.max)+' '+gulfLabel(country),note:gulfNote(country)||t(currentLang,'salGulfDefault')};
 }
 function calcSalary(){
   const out=document.getElementById('salOut');
-  if(!SALARY_LADDER){out.innerHTML='<div class="note">جارٍ تحميل بيانات سلم المرتبات…</div>';return;}
+  if(!SALARY_LADDER){out.innerHTML='<div class="note">'+t(currentLang,'salLoading')+'</div>';return;}
   const country=document.getElementById('salCountry').value;
   const exp=parseInt(document.getElementById('salExp').value,10);
   const r=salaryData(country,exp);
   out.innerHTML=
-    '<div class="row big"><span>النطاق المتوقع</span><b>'+r.range+'</b></div>'+
+    '<div class="row big"><span>'+t(currentLang,'salRangeLabel')+'</span><b>'+r.range+'</b></div>'+
     '<div class="note">'+r.note+'</div>';
 }
-fetch('data/salary-ladder-v1.json').then(function(res){if(!res.ok) throw new Error('HTTP '+res.status);return res.json();}).then(function(j){SALARY_LADDER=j;calcSalary();}).catch(function(){document.getElementById('salOut').innerHTML='<div class="error">تعذّر تحميل بيانات سلم المرتبات — أعد تحميل الصفحة.</div>';});
+fetch('data/salary-ladder-v1.json').then(function(res){if(!res.ok) throw new Error('HTTP '+res.status);return res.json();}).then(function(j){SALARY_LADDER=j;calcSalary();}).catch(function(){document.getElementById('salOut').innerHTML='<div class="error">'+t(currentLang,'salLoadErr')+'</div>';});
 
 /* ---------- EOS ---------- */
 /* End of service now uses the shared calcEOS() from data/eos-v1.js
@@ -661,12 +763,12 @@ function calcEos(){
   const wage=parseFloat(document.getElementById('eosWage').value);
   const years=parseFloat(document.getElementById('eosYears').value);
   const r=eosData(wage,years);
-  if(r.error){err.innerHTML='<div class="error">اكتب أجراً شهرياً وسنوات خدمة صحيحة (أرقام 0 أو أكثر).</div>';return;}
+  if(r.error){err.innerHTML='<div class="error">'+t(currentLang,'eosErr')+'</div>';return;}
   out.innerHTML=
-    '<div class="row"><span>أشهر مستحقة (أول 5 سنوات × 0.5)</span><b>'+r.first+'</b></div>'+
-    '<div class="row"><span>أشهر مستحقة (بعد 5 سنوات × 1)</span><b>'+r.rest+'</b></div>'+
-    '<div class="row big"><span>التقدير الاسترشادي</span><b>'+fmtLocale(Math.round(r.total*100)/100)+'</b></div>'+
-    '<div class="note">تقدير استرشادي فقط — وليس مبلغاً نهائياً.</div>';
+    '<div class="row"><span>'+t(currentLang,'eosFirst')+'</span><b>'+r.first+'</b></div>'+
+    '<div class="row"><span>'+t(currentLang,'eosRest')+'</span><b>'+r.rest+'</b></div>'+
+    '<div class="row big"><span>'+t(currentLang,'eosEst')+'</span><b>'+fmtLocale(Math.round(r.total*100)/100)+'</b></div>'+
+    '<div class="note">'+t(currentLang,'eosEstNote')+'</div>';
 }
 
 /* ---------- converters ---------- */
@@ -683,7 +785,7 @@ function convertBytes(){
   const val=parseFloat(document.getElementById('bytesVal').value);
   const unit=document.getElementById('bytesUnit').value;
   const r=bytesData(val,unit);
-  if(r.error){document.getElementById('bytesOut').innerHTML='<div class="error">اكتب قيمة صحيحة (0 أو أكثر).</div>';return;}
+  if(r.error){document.getElementById('bytesOut').innerHTML='<div class="error">'+t(currentLang,'convErr')+'</div>';return;}
   document.getElementById('bytesOut').innerHTML=
     ['B','KB','MB','GB','TB'].map(u=>'<div class="row"><span>'+u+'</span><b>'+fmtNum(r[u])+'</b></div>').join('');
 }
@@ -696,7 +798,7 @@ function convertSpeed(){
   const val=parseFloat(document.getElementById('speedVal').value);
   const unit=document.getElementById('speedUnit').value;
   const r=speedData(val,unit);
-  if(r.error){document.getElementById('speedOut').innerHTML='<div class="error">اكتب قيمة صحيحة (0 أو أكثر).</div>';return;}
+  if(r.error){document.getElementById('speedOut').innerHTML='<div class="error">'+t(currentLang,'convErr')+'</div>';return;}
   document.getElementById('speedOut').innerHTML=
     '<div class="row"><span>Mbps</span><b>'+fmtNum(r.Mbps)+'</b></div>'+
     '<div class="row"><span>MB/s</span><b>'+fmtNum(r.MBps)+'</b></div>';
@@ -710,7 +812,7 @@ function convertTemp(){
   const val=parseFloat(document.getElementById('tempVal').value);
   const unit=document.getElementById('tempUnit').value;
   const r=tempData(val,unit);
-  if(r.error){document.getElementById('tempOut').innerHTML='<div class="error">اكتب قيمة صحيحة.</div>';return;}
+  if(r.error){document.getElementById('tempOut').innerHTML='<div class="error">'+t(currentLang,'tempErr')+'</div>';return;}
   document.getElementById('tempOut').innerHTML=
     '<div class="row"><span>°C (Celsius)</span><b>'+fmtNum(r.C)+'</b></div>'+
     '<div class="row"><span>°F (Fahrenheit)</span><b>'+fmtNum(r.F)+'</b></div>';
@@ -727,7 +829,7 @@ function genPassword(){
   if(useL) pool+='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
   if(useN) pool+='0123456789';
   if(useS) pool+='!@#$%^&*()-_=+[]{};:,.?';
-  if(!pool){msg.textContent='اختر نوعاً واحداً على الأقل (حروف / أرقام / رموز).';return;}
+  if(!pool){msg.textContent=t(currentLang,'pwNeedType');return;}
   msg.textContent='';
   let pw='';
   if(window.crypto&&window.crypto.getRandomValues){
@@ -737,14 +839,14 @@ function genPassword(){
   }else{
     for(let i=0;i<len;i++) pw+=pool[Math.floor(Math.random()*pool.length)];
   }
-  document.getElementById('pwOut').textContent=pw;
+  document.getElementById('pwOut').textContent=pw;pwGenerated=true;
 }
 function copyPassword(){
   const pw=document.getElementById('pwOut').textContent;
   const msg=document.getElementById('pwMsg');
-  if(!pw||pw.indexOf('اضغط')===0){msg.textContent='ولّد كلمة مرور أولاً.';return;}
-  function done(){msg.textContent='✅ تم النسخ.';}
-  function fail(){msg.textContent='تعذر النسخ التلقائي — حدّد كلمة المرور وانسخها يدوياً.';}
+  if(!pw||pw===t(currentLang,'pwPlaceholder')){msg.textContent=t(currentLang,'pwGenFirst');return;}
+  function done(){msg.textContent=t(currentLang,'pwCopied');}
+  function fail(){msg.textContent=t(currentLang,'pwCopyFail');}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pw).then(done,fail);}
   else{
     const ta=document.createElement('textarea');ta.value=pw;document.body.appendChild(ta);ta.select();
@@ -760,10 +862,12 @@ convertBytes();
 convertSpeed();
 convertTemp();
 /* calcSalary() runs after data/salary-ladder-v1.json loads (see fetch above). */
+/* LANG-FIX: apply the saved language (shared key amr-lang-v1, default en). */
+try{var __saved=null;try{__saved=localStorage.getItem("amr-lang-v1");}catch(e){}applyLang(__saved||"en");}catch(e){try{applyLang("en");}catch(e2){}}
 </script>
 <script>
 /* Firebase config — Amr Mahdey Apps (stats only; loaded on demand by the Amr Stats snippet). */
-var FB_CONFIG = {apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7'};
+var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7'};
 </script>
 <script>
 /* ============ Amr Mahdey Stats — anonymous visit counter + dashboard ============
@@ -816,7 +920,7 @@ var FB_CONFIG = {apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.
    ========================================================================== */
 (function () {
   var APP_ID = 'freetools';
-  var DEFAULT_LANG = 'ar';
+  var DEFAULT_LANG = 'en'; /* lang-fix 2026-11-30: English default, same as apps */
   var LS_KEY = 'amr-stats-v1';
   var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var cloudAttempted = false, cloudReady = false, analyticsDone = false;
@@ -910,7 +1014,7 @@ var FB_CONFIG = {apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.
     try {
       if (typeof FB_CONFIG !== 'undefined' && FB_CONFIG && FB_CONFIG.projectId) return FB_CONFIG;
     } catch (e) {}
-    return { apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
+    return { apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
   }
   function measurementId() { try { var c = fbConfig(); return c.measurementId || ''; } catch (e) { return ''; } }
 
