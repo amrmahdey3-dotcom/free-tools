@@ -46,7 +46,9 @@ nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
 section{padding:36px 0}
 h2{font-size:1.5rem;margin-bottom:6px}
 .lead{color:var(--muted);margin-bottom:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;scroll-margin-top:88px}
+section{scroll-margin-top:88px}
+.actions{margin-top:14px;text-align:start}
 .card h3{margin-bottom:4px;font-size:1.2rem}
 .card .desc{color:var(--muted);font-size:.95rem;margin-bottom:14px}
 .grid{display:grid;gap:14px}
@@ -65,6 +67,8 @@ input[type="range"]{width:100%;padding:0}
 .formula{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:.95rem;direction:ltr;text-align:center}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+th{word-break:keep-all;overflow-wrap:normal}
+#cidr th:last-child{min-width:110px;white-space:nowrap}
 th{background:var(--surface-2)}
 td.num,th.num{font-family:monospace;direction:ltr;text-align:center}
 .check{display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:400}
@@ -73,7 +77,7 @@ td.num,th.num{font-family:monospace;direction:ltr;text-align:center}
 .slider-val{font-weight:800;color:var(--brand)}
 footer{background:var(--navy-950);color:#CFE0F2;padding:28px 0;text-align:center}
 footer a{color:var(--gold)}
-@media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}.grid.tools{grid-template-columns:1fr}}
+@media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}.grid.tools{grid-template-columns:1fr}.card,section{scroll-margin-top:220px}}
 </style>
 </head>
 <body>
@@ -122,7 +126,7 @@ footer a{color:var(--gold)}
           <div><label for="ipIn">عنوان IP</label><input id="ipIn" type="text" value="192.168.1.10" dir="ltr" placeholder="192.168.1.10"></div>
           <div><label for="cidrIn">الـ CIDR (‎/mask)</label><input id="cidrIn" type="number" min="0" max="32" value="26" dir="ltr"></div>
         </div>
-        <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcSubnet()">احسب</button></div>
+        <div class="actions"><button class="btn primary" type="button" onclick="calcSubnet()">احسب</button></div>
         <div id="calcErr"></div>
         <div class="result" id="calcOut"></div>
         <div class="note">القاعدة: عدد الأجهزة = 2^(32 − mask) − 2. مثال: ‎/26‎ = 64 عنواناً ناقص 2 = <b>62 جهازاً</b>.</div>
@@ -148,7 +152,7 @@ footer a{color:var(--gold)}
               <option value="2">سنتان أو أكثر</option>
             </select></div>
         </div>
-        <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcSalary()">اعرض النطاق</button></div>
+        <div class="actions"><button class="btn primary" type="button" onclick="calcSalary()">اعرض النطاق</button></div>
         <div class="result" id="salOut"></div>
         <div class="note">مصر: يبدأ من <b>5,000 أو 7,000 أو 8,500 جنيه</b> حسب الشركة، و<b>8,500 جنيه</b> هو الحد الأدنى القانوني للقطاع الخاص من <b>1 يناير 2027</b>، ويصعد إلى <b>15,000</b> وأحياناً <b>20,000</b> بعد سنة أو سنتين خبرة. أرقام الخليج استرشادية وليست نطاقات مسحية — راجع الإعلان وتكلفة المعيشة قبل القبول.</div>
       </div>
@@ -161,7 +165,7 @@ footer a{color:var(--gold)}
           <div><label for="eosWage">الأجر الشهري</label><input id="eosWage" type="number" min="0" value="5000" dir="ltr" placeholder="5000"></div>
           <div><label for="eosYears">سنوات الخدمة</label><input id="eosYears" type="number" min="0" step="0.5" value="6" dir="ltr" placeholder="6"></div>
         </div>
-        <div style="margin-top:14px"><button class="btn primary" type="button" onclick="calcEos()">احسب التقدير</button></div>
+        <div class="actions"><button class="btn primary" type="button" onclick="calcEos()">احسب التقدير</button></div>
         <div id="eosErr"></div>
         <div class="result" id="eosOut"></div>
         <div class="formula">EOS = wage × (0.5 × first 5 years + 1 × years after 5)</div>
@@ -178,7 +182,7 @@ footer a{color:var(--gold)}
           <div><label for="bytesUnit">الوحدة</label>
             <select id="bytesUnit"><option value="B">Bytes</option><option value="KB">KB</option><option value="MB" selected>MB</option><option value="GB">GB</option><option value="TB">TB</option></select></div>
         </div>
-        <div style="margin-top:10px"><button class="btn primary" type="button" onclick="convertBytes()">حوّل</button></div>
+        <div class="actions" style="margin-top:10px"><button class="btn primary" type="button" onclick="convertBytes()">حوّل</button></div>
         <div class="result" id="bytesOut"></div>
         <h4 style="margin-top:18px">سرعة الشبكة: Mbps ↔ MB/s</h4>
         <div class="calc-grid">
@@ -186,7 +190,7 @@ footer a{color:var(--gold)}
           <div><label for="speedUnit">الوحدة</label>
             <select id="speedUnit"><option value="Mbps" selected>Mbps</option><option value="MBps">MB/s</option></select></div>
         </div>
-        <div style="margin-top:10px"><button class="btn primary" type="button" onclick="convertSpeed()">حوّل</button></div>
+        <div class="actions" style="margin-top:10px"><button class="btn primary" type="button" onclick="convertSpeed()">حوّل</button></div>
         <div class="result" id="speedOut"></div>
         <p style="font-size:.92rem;color:var(--muted);margin-top:6px">القاعدة: 1 بايت = 8 بت، فـ MB/s = Mbps ÷ 8.</p>
         <h4 style="margin-top:18px">درجة الحرارة: Celsius ↔ Fahrenheit</h4>
@@ -195,7 +199,7 @@ footer a{color:var(--gold)}
           <div><label for="tempUnit">الوحدة</label>
             <select id="tempUnit"><option value="C" selected>°C (Celsius)</option><option value="F">°F (Fahrenheit)</option></select></div>
         </div>
-        <div style="margin-top:10px"><button class="btn primary" type="button" onclick="convertTemp()">حوّل</button></div>
+        <div class="actions" style="margin-top:10px"><button class="btn primary" type="button" onclick="convertTemp()">حوّل</button></div>
         <div class="result" id="tempOut"></div>
       </div>
 
@@ -212,7 +216,7 @@ footer a{color:var(--gold)}
           <button class="btn primary" type="button" onclick="genPassword()">ولّد كلمة مرور</button>
           <button class="btn" type="button" onclick="copyPassword()">📋 نسخ</button>
         </div>
-        <div class="pw-out" id="pwOut">اضغط «ولّد كلمة مرور»</div>
+        <div class="pw-out" id="pwOut">اضغط زر "ولّد كلمة مرور"</div>
         <div id="pwMsg" style="margin-top:8px;font-size:.92rem"></div>
         <div class="note">نصيحة: استخدم كلمة مرور مختلفة لكل حساب، واحفظها في مدير كلمات مرور، ولا تشاركها مع أحد.</div>
       </div>
@@ -222,7 +226,7 @@ footer a{color:var(--gold)}
         <h3>📋 جدول IP / CIDR السريع</h3>
         <p class="desc">أشهر البادئات من ‎/24‎ إلى ‎/30‎ — القناع وعدد الأجهزة القابلة للاستخدام.</p>
         <table>
-          <tr><th>البادئة</th><th class="num">القناع</th><th class="num">إجمالي العناوين</th><th class="num">أجهزة قابلة للاستخدام</th></tr>
+          <tr><th>البادئة</th><th class="num">القناع</th><th class="num">إجمالي العناوين</th><th class="num">أجهزة متاحة</th></tr>
           <tr><td class="num">/24</td><td class="num">255.255.255.0</td><td class="num">256</td><td class="num">254</td></tr>
           <tr><td class="num">/25</td><td class="num">255.255.255.128</td><td class="num">128</td><td class="num">126</td></tr>
           <tr><td class="num">/26</td><td class="num">255.255.255.192</td><td class="num">64</td><td class="num">62</td></tr>
