@@ -1098,10 +1098,10 @@ var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 
       var inc = firebase.firestore.FieldValue.increment(1);
       var ts = firebase.firestore.FieldValue.serverTimestamp();
       var r = regionInfo();
-      var rollup = { totalVisits: inc, updatedAt: ts };
-      rollup['regions.' + r.key] = inc;
-      var day = { visits: inc };
-      day['regions.' + r.key] = inc;
+      var rollup = { totalVisits: inc, updatedAt: ts, regions: {} };
+      rollup.regions[r.key] = inc;
+      var day = { visits: inc, regions: {} };
+      day.regions[r.key] = inc;
       var b = db.batch();
       b.set(db.collection('stats-v1').doc(APP_ID), rollup, { merge: true });
       b.set(db.collection('stats-v1').doc(APP_ID).collection('days').doc(d), day, { merge: true });
