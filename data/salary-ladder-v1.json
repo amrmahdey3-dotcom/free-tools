@@ -23,9 +23,14 @@
     },
     "climbsTo": 15000,
     "with1to2YearsExperience": {
+      "min": 10000,
+      "max": 15000,
+      "note": "Amr's decision 2026-12-04: 2 years of experience. Sourced: Glassdoor Dec 2026 low end 10,000, Dubizzle 1-3 yrs ads 8,000-9,000, Appgain ad 7,000-10,000."
+    },
+    "with3YearsOrMore": {
       "min": 15000,
       "max": 20000,
-      "note": "sometimes"
+      "note": "Amr's decision 2026-12-04: 3+ years. Sourced: BeBee 2026 p75 ~19,750, Glassdoor senior TSE up to 26,000. Above 20,000 is top companies only."
     },
     "hourlyWageNet": {
       "amount": 34,
@@ -38,7 +43,7 @@
       "currency": "EGP",
       "from": "fiscal year 2027"
     },
-    "sourceNote": "The 7,000 starting point is what November 2026 ads showed before the new minimum took effect; it is not a legal starting point after 1 January 2027. The 5,000 figure was removed 2026-11-30 (website-audit fix F-10): no listed research report contains an EGP 5,000 advertised figure (lowest verified is 7,000), and 5,000 was below the 7,000 legal minimum in force in Nov 2026. NOTE: hubRangesVerbatim / nettoolsCareerSimulatorRangesVerbatim / diffsVsJobSearchSiteSalaryLadder below still quote the pre-fix Hub and NetTools wording verbatim (including 5,000) — they are verbatim records, updated when those apps are fixed under F-10."
+    "sourceNote": "The 7,000 starting point is what November 2026 ads showed before the new minimum took effect; it is not a legal starting point after 1 January 2027. The 5,000 figure was removed 2026-11-30 (website-audit fix F-10): no listed research report contains an EGP 5,000 advertised figure (lowest verified is 7,000), and 5,000 was below the 7,000 legal minimum in force in Nov 2026. NOTE: hubRangesVerbatim / nettoolsCareerSimulatorRangesVerbatim / diffsVsJobSearchSiteSalaryLadder below still quote the pre-fix Hub and NetTools wording verbatim (including 5,000) — they are verbatim records, updated when those apps are fixed under F-10. 2026-12-04 (Amr's decision, wamid ...QUNBM0E3RTdD...): the Egypt bands changed to 2 years = EGP 10,000-15,000 and 3+ years = EGP 15,000-20,000; the old 1-2 years = 15,000-20,000 band was replaced, and the dropdown gained a '3 years or more' option."
   },
   "egyptBpo": {
     "currency": "EGP net / month",
